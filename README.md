@@ -20,7 +20,7 @@ It works with **Kodi 21 "Omega"** on Windows, Mac, Linux, Android and Android TV
 
 ## Install (about 2 minutes)
 
-1. Download **[repository.ghostline.zip](https://github.com/Jimmys-Mom/Ghostline-Media_/raw/main/repository.ghostline.zip)** and save it somewhere easy to find. On a TV box with no browser, see *Installing on a TV box* below.
+1. Download **[repository.ghostline.zip](https://github.com/Jimmys-Mom/Ghostline-Media/raw/main/repository.ghostline.zip)** and save it somewhere easy to find. On a TV box with no browser, see *Installing on a TV box* below.
 2. Open Kodi and go to **Settings (the gear) → System → Add-ons**. Switch on **Unknown sources** and say **Yes** to the warning. Kodi asks this for any add-on that doesn't come from its own store.
 3. Go back to **Settings → Add-ons → Install from zip file** and pick `repository.ghostline.zip`.
 4. Choose **Install from repository → GHOSTLINE Repository → Look and feel → Skin → GHOSTLINE//MEDIA → Install**.
@@ -33,7 +33,7 @@ The Sorter and the helper add-on install themselves along with the skin.
 There's no need to download anything on another device:
 
 1. Switch on **Unknown sources** (step 2 above).
-2. Go to **Settings → File manager → Add source → <None>** and type `https://jimmys-mom.github.io/Ghostline-Media_/`. Name it `ghostline` and press **OK**.
+2. Go to **Settings → File manager → Add source → <None>** and type `https://jimmys-mom.github.io/Ghostline-Media/`. Name it `ghostline` and press **OK**.
 3. Go to **Settings → Add-ons → Install from zip file → ghostline → repository.ghostline.zip**, then carry on from step 4.
 
 ---
@@ -67,6 +67,37 @@ The files in `!Movies` and `!TV Shows` aren't copies. They're **hard links**: th
 
 ---
 
+## Using a TV with a server or shared folder
+
+Hard links can only be made by the computer the drive is plugged into. A TV box (Fire TV, Shield, Android TV) reaches your server's folders over the network, so the Sorter on the TV can't link them. Pick one of these setups:
+
+### Option 1: Sort on the server, watch on the TV (recommended)
+
+**On the server or PC that has the drives:**
+1. Install Kodi and GHOSTLINE there (see *Install* above).
+2. Go to **GHOSTLINE Sorter → Configure → Manage library folders → + Add a folder** and add your download folder(s).
+
+The server now keeps `!Movies` and `!TV Shows` up to date by itself. It uses hard links, so there's no extra space and your originals stay untouched. Leave Kodi running on the server so it keeps sorting, and remember to share the download folder on your network.
+
+**On the TV, once:**
+1. Install GHOSTLINE on the TV too.
+2. Go to **Settings → Media → Library → Videos… → Add videos… → Browse → Add network location…**, choose **Windows network (SMB)**, and enter your server's name or address, the share, and your login. Then pick the **`!Movies`** folder inside your download folder, set **This directory contains** to **Movies**, and click **OK**.
+3. Do the same for **`!TV Shows`**, set to **TV shows**.
+4. On the TV, open **GHOSTLINE Sorter → Configure** and turn **off** "Sort new files automatically". The server does the sorting.
+
+New downloads show up on the TV after the server has sorted them. Press **Scan now** in GHOSTLINE's settings on the TV to pull them in straight away.
+
+### Option 2: Sort from the TV in Move mode
+
+If nothing on the server can run Kodi (for example a NAS box like Synology), the TV can do the sorting by moving files:
+
+1. On the TV, go to **GHOSTLINE Sorter → Configure** and set **How to sort** to **Move the original files**.
+2. Choose **Manage library folders → + Add a folder → Add network location…** and add the shared download folder.
+
+Files are moved into `!Movies` / `!TV Shows` inside that same shared folder, so it still uses no extra space. They're no longer in their original place, though, so downloads stop seeding. Use Option 1 if that matters to you.
+
+---
+
 ## Questions
 
 **Will this fill up my drive?**
@@ -89,7 +120,7 @@ Open the Sorter and choose **Preview**. Every file it skipped is listed with the
 - **The file is still downloading,** or it's a sample or trailer.
 
 **It says "this drive can't make hard links".**
-Hard links only work on drives plugged into the device running Kodi. They don't work on network shares (another computer's folder), and they don't work on most phone storage. You have two options:
+Hard links only work on drives plugged into the device running Kodi. They don't work on network shares (another computer's folder), and they don't work on most phone storage. See *Using a TV with a server or shared folder* above, or:
 - Add the folder on the computer that has the drive.
 - Go to **How to sort** and choose **Move the original files**. Your files are then moved into `!Movies` / `!TV Shows` in the same folder, which still uses no extra space.
 
@@ -124,4 +155,4 @@ Kodi® is a trademark of the XBMC Foundation. This project isn't affiliated with
 2. Run `python tools/build_repo.py` (Python 3, any system). This rebuilds `repo/`, `repository.ghostline.zip` and `index.html`.
 3. Commit and push (GitHub Desktop: **Commit to main → Push origin**).
 
-Kodi picks up higher version numbers automatically. The download address comes from **`repo.cfg`** (GitHub user `Jimmys-Mom`, repository `Ghostline-Media_`). GitHub Pages must be on: **Settings → Pages → Deploy from a branch → main → / (root)**.
+Kodi picks up higher version numbers automatically. The download address comes from **`repo.cfg`** (GitHub user `Jimmys-Mom`, repository `Ghostline-Media`). GitHub Pages must be on: **Settings → Pages → Deploy from a branch → main → / (root)**.

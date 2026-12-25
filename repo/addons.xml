@@ -13,7 +13,7 @@
     <description lang="en_GB">Feeds the GHOSTLINE skin's RECENTLY WATCHED, NEW TO GHOSTLINE, COLLECTIONS and CAST rows from your own Kodi library. Installed automatically with the skin. It only reads your library and never changes it.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Jimmys-Mom/Ghostline-Media_</source>
+    <source>https://github.com/Jimmys-Mom/Ghostline-Media</source>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -21,12 +21,12 @@
   </extension>
 </addon>
 
-<addon id="repository.ghostline" name="GHOSTLINE Repository" version="1.0.1" provider-name="GHOSTLINE">
+<addon id="repository.ghostline" name="GHOSTLINE Repository" version="1.0.2" provider-name="GHOSTLINE">
   <extension point="xbmc.addon.repository" name="GHOSTLINE Repository">
     <dir>
-      <info compressed="false">https://raw.githubusercontent.com/Jimmys-Mom/Ghostline-Media_/main/repo/addons.xml</info>
-      <checksum>https://raw.githubusercontent.com/Jimmys-Mom/Ghostline-Media_/main/repo/addons.xml.md5</checksum>
-      <datadir zip="true">https://raw.githubusercontent.com/Jimmys-Mom/Ghostline-Media_/main/repo/</datadir>
+      <info compressed="false">https://raw.githubusercontent.com/Jimmys-Mom/Ghostline-Media/main/repo/addons.xml</info>
+      <checksum>https://raw.githubusercontent.com/Jimmys-Mom/Ghostline-Media/main/repo/addons.xml.md5</checksum>
+      <datadir zip="true">https://raw.githubusercontent.com/Jimmys-Mom/Ghostline-Media/main/repo/</datadir>
       <hashes>false</hashes>
     </dir>
   </extension>
@@ -35,7 +35,7 @@
     <description lang="en_GB">Gives you GHOSTLINE//MEDIA (the skin), GHOSTLINE Helper (home-screen rows) and GHOSTLINE Sorter (sorts your movies and shows for you), and keeps them up to date.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Jimmys-Mom/Ghostline-Media_</source>
+    <source>https://github.com/Jimmys-Mom/Ghostline-Media</source>
     <assets>
       <icon>icon.png</icon>
       <fanart>fanart.jpg</fanart>
@@ -53,7 +53,7 @@
     <description lang="en_GB">Add as many folders as you like, named anything. GHOSTLINE works out which files are movies and which are TV episodes and builds a sorted !Movies and !TV Shows view inside each folder using hard links: no extra disk space, nothing is copied, and your original files stay exactly where they are. Both are added to your Kodi library automatically. Files it can't identify, files still downloading and samples are left alone. Hard links need a local drive (Windows, Mac, Linux); on network shares or phone storage you can switch to moving the files instead.</description>
     <platform>all</platform>
     <license>GPL-2.0-or-later</license>
-    <source>https://github.com/Jimmys-Mom/Ghostline-Media_</source>
+    <source>https://github.com/Jimmys-Mom/Ghostline-Media</source>
     <assets>
       <icon>resources/icon.png</icon>
       <fanart>resources/fanart.jpg</fanart>
@@ -81,7 +81,7 @@
 		<platform>all</platform>
 		<license>GPL-2.0-or-later (code), CC BY-SA 4.0 (Estuary artwork)</license>
 		<forum>http://forum.kodi.tv/</forum>
-		<source>https://github.com/Jimmys-Mom/Ghostline-Media_</source>
+		<source>https://github.com/Jimmys-Mom/Ghostline-Media</source>
 		<assets>
 			<icon>resources/icon.png</icon>
 			<fanart>resources/fanart.jpg</fanart>
