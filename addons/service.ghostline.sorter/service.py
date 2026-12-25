@@ -10,7 +10,7 @@ sys.path.insert(0, os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon('service.g
                                 'resources', 'lib'))
 import engine  # noqa: E402
 
-STARTUP_DELAY = 20            # seconds after Kodi starts, so the home screen is up first
+STARTUP_DELAY = 3             # seconds after Kodi starts (just enough for the home screen to come up)
 STARTUP_SET = engine.DATA + 'library-startup-set.txt'
 
 
