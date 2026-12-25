@@ -45,7 +45,7 @@ There's no need to download anything on another device:
 3. Pick the folder your videos are in, such as your Downloads folder or a folder on an external drive. You can add as many folders as you like, and their names don't matter.
 4. Say **Yes** to "Sort it now?"
 
-After a minute or two, your posters appear on the home screen. From then on, GHOSTLINE checks for new videos every 10 minutes and adds them by itself.
+After a minute or two, your posters appear on the home screen. From then on, GHOSTLINE checks for new videos every 10 minutes while Kodi is open, and right away each time Kodi starts, so anything downloaded while Kodi was closed shows up as soon as you open it.
 
 ### What it does to your folder
 

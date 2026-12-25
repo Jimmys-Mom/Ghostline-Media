@@ -1,5 +1,7 @@
-# GHOSTLINE Sorter service: while "Sort new files automatically" is on, checks every library folder every few minutes.
+# GHOSTLINE Sorter service: while "Sort new files automatically" is on, it sorts right after Kodi starts
+# (so anything downloaded while Kodi was closed shows up straight away), then checks every few minutes.
 # Does nothing until at least one library folder has been added (Manage library folders).
+import json
 import os
 import sys
 import xbmc, xbmcaddon, xbmcvfs
@@ -8,23 +10,48 @@ sys.path.insert(0, os.path.join(xbmcvfs.translatePath(xbmcaddon.Addon('service.g
                                 'resources', 'lib'))
 import engine  # noqa: E402
 
-mon = xbmc.Monitor()
-next_run = 0.0
-waited = 0.0
-while not mon.abortRequested():
-    if mon.waitForAbort(30):
-        break
-    waited += 30
-    if engine.setting('enabled') != 'true':
-        continue
+STARTUP_DELAY = 20            # seconds after Kodi starts, so the home screen is up first
+STARTUP_SET = engine.DATA + 'library-startup-set.txt'
+
+
+def update_library_on_startup_once():
+    """Turn on Kodi's own 'Update library on startup' the first time a folder is in use, so titles sorted
+    while Kodi was closed are scanned in when it opens. Done only once: if the user turns it off later,
+    it stays off."""
+    if xbmcvfs.exists(STARTUP_SET) or not engine.load_folders():
+        return
     try:
-        every = max(2, int(float(engine.setting('interval') or 10))) * 60
-    except ValueError:
-        every = 600
-    if waited < every or xbmc.Player().isPlayingVideo():
-        continue                                   # never sorts while something is playing
-    waited = 0.0
-    try:
-        engine.run()
+        xbmc.executeJSONRPC(json.dumps({'jsonrpc': '2.0', 'id': 1, 'method': 'Settings.SetSettingValue',
+                                        'params': {'setting': 'videolibrary.updateonstartup', 'value': True}}))
+        if not xbmcvfs.exists(engine.DATA):
+            xbmcvfs.mkdirs(engine.DATA)
+        f = xbmcvfs.File(STARTUP_SET, 'w'); f.write('yes'); f.close()
     except Exception as e:
-        xbmc.log('GHOSTLINE Sorter: %s' % e, xbmc.LOGERROR)
+        xbmc.log('GHOSTLINE Sorter: could not set update-on-startup: %s' % e, xbmc.LOGWARNING)
+
+
+def interval():
+    try:
+        return max(2, int(float(engine.setting('interval') or 10))) * 60
+    except ValueError:
+        return 600
+
+
+mon = xbmc.Monitor()
+first = True
+waited = 0.0
+if not mon.waitForAbort(STARTUP_DELAY):
+    while not mon.abortRequested():
+        if engine.setting('enabled') == 'true':
+            update_library_on_startup_once()
+            due = first or waited >= interval()
+            if due and not xbmc.Player().isPlayingVideo():     # never sorts while something is playing
+                first = False
+                waited = 0.0
+                try:
+                    engine.run()
+                except Exception as e:
+                    xbmc.log('GHOSTLINE Sorter: %s' % e, xbmc.LOGERROR)
+        if mon.waitForAbort(30):
+            break
+        waited += 30
