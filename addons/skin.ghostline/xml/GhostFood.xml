@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE: food's ready. The show pauses, a netrunner leans in from the right and tells you.
+     Click him (or OK) and he blips away and the show resumes. -->
+<window type="dialog">
+  <zorder>4</zorder>
+  <defaultcontrol always="true">11</defaultcontrol>
+  <animation effect="fade" start="0" end="100" time="150">WindowOpen</animation>
+  <animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+  <controls>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="66000000">special://skin/media/ghost/white.png</texture></control>
+    <!-- the netrunner -->
+    <control type="group">
+      <left>1430</left><top>540</top><width>464</width><height>456</height>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="slide" start="560,40" end="0,0" time="520" tween="back" easing="out"/>
+        <effect type="rotate" center="232,456" start="-18" end="0" time="620" delay="80" tween="elastic" easing="out"/>
+      </animation>
+      <control type="multiimage"><left>0</left><top>0</top><width>464</width><height>456</height>
+        <imagepath>special://skin/media/ghost/runner/lean/</imagepath><timeperimage>110</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>false</randomize>
+        <visible>String.IsEmpty(Window.Property(blip))</visible>
+        <animation effect="slide" start="0,0" end="0,-10" time="900" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation></control>
+      <control type="multiimage"><left>0</left><top>0</top><width>464</width><height>456</height>
+        <imagepath>special://skin/media/ghost/runner/blip/</imagepath><timeperimage>45</timeperimage><fadetime>0</fadetime><loop>no</loop><randomize>false</randomize>
+        <visible>!String.IsEmpty(Window.Property(blip))</visible></control>
+      <control type="button" id="11"><left>60</left><top>20</top><width>360</width><height>420</height>
+        <texturefocus /><texturenofocus /><label></label>
+        <onleft>12</onleft><onright>12</onright><onup>12</onup><ondown>12</ondown></control>
+    </control>
+    <!-- delivery drone: flies in from far away (top-left), hovers over his hand, drops the food, zips off -->
+    <control type="group">
+      <left>1419</left><top>483</top><width>200</width><height>172</height>
+      <visible>String.IsEmpty(Window.Property(blip))</visible>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" time="300" delay="150"/>
+        <effect type="zoom" center="100,100" start="6" end="100" time="1500" delay="150" tween="quadratic" easing="out"/>
+        <effect type="slide" start="-1250,-430" end="0,0" time="1500" delay="150" tween="sine" easing="out"/>
+      </animation>
+      <animation effect="slide" start="0,0" end="0,-6" time="420" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation>
+      <control type="image"><left>64</left><top>108</top><width>72</width><height>64</height><texture>special://skin/media/ghost/drone/pkg.png</texture>
+        <animation type="WindowOpen" reversible="false"><effect type="fade" start="100" end="0" time="1" delay="1900"/></animation></control>
+      <control type="multiimage"><left>0</left><top>0</top><width>200</width><height>128</height>
+        <imagepath>special://skin/media/ghost/drone/fly/</imagepath><timeperimage>45</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>false</randomize>
+        <animation type="WindowOpen" reversible="false"><effect type="fade" start="100" end="0" time="1" delay="1900"/></animation></control>
+      <control type="multiimage"><left>0</left><top>0</top><width>200</width><height>128</height>
+        <imagepath>special://skin/media/ghost/drone/away/</imagepath><timeperimage>45</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>false</randomize>
+        <animation type="WindowOpen" reversible="false">
+          <effect type="fade" start="0" end="100" time="1" delay="1900"/>
+          <effect type="slide" start="0,0" end="1000,-650" time="900" delay="2300" tween="quadratic" easing="in"/>
+          <effect type="zoom" center="100,60" start="100" end="20" time="900" delay="2300" tween="quadratic" easing="in"/>
+        </animation></control>
+    </control>
+    <!-- the food lands in his hand -->
+    <control type="image"><left>1483</left><top>591</top><width>72</width><height>64</height><texture>special://skin/media/ghost/drone/pkg.png</texture>
+      <visible>String.IsEmpty(Window.Property(blip))</visible>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" time="1" delay="1900"/>
+        <effect type="slide" start="0,0" end="0,90" time="420" delay="1900" tween="bounce" easing="out"/>
+      </animation></control>
+    <!-- speech bubble -->
+    <control type="group">
+      <left>820</left><top>470</top><width>640</width><height>230</height>
+      <visible>String.IsEmpty(Window.Property(blip))</visible>
+      <animation type="WindowOpen" reversible="false">
+        <effect type="fade" start="0" end="100" time="1" delay="2300"/>
+        <effect type="zoom" center="620,210" start="10" end="100" time="260" delay="2300" tween="back" easing="out"/>
+      </animation>
+      <animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+      <control type="image"><left>0</left><top>0</top><width>640</width><height>230</height><texture>special://skin/media/ghost/runner/bubble.png</texture></control>
+      <control type="label"><left>34</left><top>24</top><width>540</width><height>32</height><font>Mono26</font><textcolor>FFFF2A6D</textcolor><label>&gt; NETRUNNER // INCOMING PING</label></control>
+      <control type="label"><left>34</left><top>62</top><width>540</width><height>56</height><font>font45_title</font><textcolor>FFE6FBFF</textcolor><label>YO! YOUR $INFO[Window.Property(payload)]</label></control>
+      <control type="label"><left>34</left><top>112</top><width>540</width><height>56</height><font>font45_title</font><textcolor>FFE6FBFF</textcolor><label>IS DONE.</label></control>
+      <control type="label"><left>34</left><top>156</top><width>540</width><height>30</height><font>Mono26</font><textcolor>AA00ECFF</textcolor><label>click me to resume your show_</label>
+        <animation effect="fade" start="100" end="30" time="700" condition="true" pulse="true">Conditional</animation></control>
+      <control type="button" id="13"><left>0</left><top>0</top><width>590</width><height>200</height><texturefocus /><texturenofocus /><label></label>
+        <onleft>12</onleft><onright>11</onright><onup>11</onup><ondown>12</ondown></control>
+    </control>
+    <!-- snooze -->
+    <control type="button" id="12">
+      <left>1180</left><top>716</top><width>200</width><height>52</height>
+      <label>+2 MIN SNOOZE</label><font>font12</font><align>center</align><aligny>center</aligny>
+      <textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+      <texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+      <texturenofocus colordiffuse="8800ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+      <visible>String.IsEmpty(Window.Property(blip))</visible>
+      <animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="200" delay="2600"/></animation>
+      <onleft>11</onleft><onright>11</onright><onup>11</onup><ondown>11</ondown>
+    </control>
+  </controls>
+</window>

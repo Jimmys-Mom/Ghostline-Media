@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="service.ghostline.sorter" name="GHOSTLINE Sorter" version="2.0.4" provider-name="GHOSTLINE">
+  <requires>
+    <import addon="xbmc.python" version="3.0.0"/>
+  </requires>
+  <extension point="xbmc.service" library="service.py" start="login"/>
+  <extension point="xbmc.addon.metadata">
+    <summary lang="en_GB">Point it at your download folders and it sorts every movie and show into !Movies and !TV Shows for Kodi</summary>
+    <description lang="en_GB">Add as many folders as you like, named anything. GHOSTLINE works out which files are movies and which are TV episodes and builds a sorted !Movies and !TV Shows view inside each folder using hard links: no extra disk space, nothing is copied, and your original files stay exactly where they are. Both are added to your Kodi library automatically. Files it can't identify, files still downloading and samples are left alone. Hard links need a local drive (Windows, Mac, Linux); on network shares or phone storage you can switch to moving the files instead.</description>
+    <platform>all</platform>
+    <license>GPL-2.0-or-later</license>
+    <source>https://github.com/GITHUB_USER/REPO_NAME</source>
+    <assets>
+      <icon>resources/icon.png</icon>
+      <fanart>resources/fanart.jpg</fanart>
+    </assets>
+  </extension>
+</addon>

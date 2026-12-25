@@ -1,0 +1,266 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE // NETRUN://THERMAL.EXE  food timer (opened from the stopwatch in the player controls) -->
+<window type="dialog" id="1190">
+	<defaultcontrol always="true">9871</defaultcontrol>
+	<onload condition="String.IsEmpty(Window(Home).Property(ghost.food.active))">SetFocus(9871)</onload>
+	<onload>RunScript(special://skin/scripts/ghost_food.py,cwatch)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(ghost.food.active)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))">SetFocus(9883)</onload>
+	<onload condition="!String.IsEmpty(Window(Home).Property(ghost.food.active)) + !String.IsEmpty(Window(Home).Property(ghost.food.paused))">SetFocus(9886)</onload>
+	<depth>DepthOSDPopout</depth>
+	<zorder>5</zorder>
+	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="180"/></animation>
+	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160"/></animation>
+	<controls>
+		<control type="button" id="9890">
+			<left>0</left><top>0</top><width>1920</width><height>1080</height>
+			<texturefocus colordiffuse="B3000000">special://skin/media/ghost/white.png</texturefocus><texturenofocus colordiffuse="B3000000">special://skin/media/ghost/white.png</texturenofocus>
+			<onclick>Dialog.Close(1190)</onclick>
+		</control>
+		<control type="group">
+			<left>570</left><top>75</top><width>780</width><height>930</height>
+			<animation type="WindowOpen" reversible="false">
+				<effect type="zoom" center="390,465" start="100,4" end="100,100" time="300" tween="cubic" easing="out"/>
+				<effect type="fade" start="0" end="100" time="120"/>
+			</animation>
+			<animation type="WindowClose" reversible="false">
+				<effect type="zoom" center="390,465" start="100,100" end="100,4" time="200" tween="cubic" easing="in"/>
+			</animation>
+			<control type="image"><left>0</left><top>0</top><width>780</width><height>930</height><texture colordiffuse="F205090F">special://skin/media/ghost/food/nr/nr_panel.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>780</width><height>930</height><texture colordiffuse="0D00ECFF">special://skin/media/ghost/food/nr/nr_scan.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>780</width><height>930</height><texture colordiffuse="AA00ECFF">special://skin/media/ghost/food/nr/nr_panel_line.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>780</width><height>930</height><texture colordiffuse="FFFF2A6D">special://skin/media/ghost/food/nr/nr_panel_line.png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + !String.IsEmpty(Window(Home).Property(ghost.food.warn))</visible>
+				<animation effect="fade" start="100" end="20" time="450" condition="true" pulse="true">Conditional</animation></control>
+			<!-- header -->
+			<control type="label"><left>40</left><top>22</top><width>500</width><height>40</height><font>Mono26</font><textcolor>FF00ECFF</textcolor><label>NETRUN://THERMAL.EXE</label>
+				<animation type="WindowOpen"><effect type="slide" start="-14,0" end="0,0" time="60" delay="200"/><effect type="slide" start="10,0" end="0,0" time="60" delay="280"/></animation></control>
+			<control type="label"><left>440</left><top>26</top><width>300</width><height>34</height><align>right</align><font>font12</font><textcolor>FFFF2A6D</textcolor><label>[B]●[/B] NULLWALL WATCHING</label><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<animation effect="fade" start="100" end="25" time="800" condition="true" pulse="true">Conditional</animation></control>
+			<control type="label"><left>440</left><top>26</top><width>300</width><height>34</height><align>right</align><font>font12</font><textcolor>6600ECFF</textcolor><label>IDLE // PICK A SNACK</label><visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible></control>
+			<control type="image"><left>40</left><top>68</top><width>700</width><height>2</height><texture colordiffuse="4400ECFF">special://skin/media/ghost/white.png</texture></control>
+			<!-- HUD rings -->
+			<control type="image"><left>130</left><top>56</top><width>520</width><height>520</height><texture colordiffuse="5500ECFF">special://skin/media/ghost/food/nr/nr_hud.png</texture>
+				<animation effect="rotate" center="390,316" start="0" end="-360" time="24000" loop="true" condition="true" reversible="false">Conditional</animation></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="2E00ECFF">special://skin/media/ghost/food/nr/nr_track.png</texture></control>
+			<control type="image"><left>210</left><top>136</top><width>360</width><height>360</height><texture colordiffuse="66E6FBFF">special://skin/media/ghost/food/nr/nr_ticks.png</texture></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="DD0A5CFF">special://skin/media/ghost/food/nrglow/$INFO[Window(Home).Property(ghost.food.ringg)].png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + String.IsEmpty(Window(Home).Property(ghost.food.warn)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible>
+				<animation effect="fade" start="100" end="35" time="1500" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="DDFF2A6D">special://skin/media/ghost/food/nrglow/$INFO[Window(Home).Property(ghost.food.ringg)].png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + !String.IsEmpty(Window(Home).Property(ghost.food.warn)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible>
+				<animation effect="fade" start="100" end="30" time="450" condition="true" pulse="true">Conditional</animation></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="FF2A7BFF">special://skin/media/ghost/food/nr/nr_$INFO[Window(Home).Property(ghost.food.ring)].png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + String.IsEmpty(Window(Home).Property(ghost.food.warn)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="66FFFFFF">special://skin/media/ghost/food/nr/nr_$INFO[Window(Home).Property(ghost.food.ring)].png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + String.IsEmpty(Window(Home).Property(ghost.food.warn)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible>
+				<animation effect="fade" start="0" end="100" time="1500" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="5500ECFF">special://skin/media/ghost/food/nr/nr_$INFO[Window(Home).Property(ghost.food.ring)].png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + !String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="FFFF2A6D">special://skin/media/ghost/food/nr/nr_$INFO[Window(Home).Property(ghost.food.ring)].png</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + !String.IsEmpty(Window(Home).Property(ghost.food.warn)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="880A5CFF">special://skin/media/ghost/food/nrglow/$INFO[Window(Home).Property(ghost.food.pfillg)].png</texture><visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<animation effect="fade" start="100" end="35" time="1500" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation></control>
+			<control type="image"><left>170</left><top>96</top><width>440</width><height>440</height><texture colordiffuse="AA2A7BFF">special://skin/media/ghost/food/nr/nr_$INFO[Window(Home).Property(ghost.food.pfill)].png</texture><visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible></control>
+			<!-- the friendly netrunner hovers inside the ring (holding more food for longer timers) -->
+			<control type="group">
+				<animation type="Visible"><effect type="fade" start="0" end="100" time="220"/></animation>
+				<control type="multiimage"><left>282</left><top>182</top><width>216</width><height>264</height>
+					<imagepath>special://skin/media/ghost/runner/idle/</imagepath><timeperimage>110</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>false</randomize>
+					<animation effect="slide" start="0,0" end="0,-12" time="1100" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation></control>
+				<control type="image"><left>282</left><top>6</top><width>360</width><height>440</height>
+					<texture>special://skin/media/ghost/runner/food/f$INFO[Window(Home).Property(ghost.food.tier)].png</texture>
+					<animation effect="slide" start="0,0" end="0,-12" time="1100" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation></control>
+			</control>
+			<!-- running: countdown under the ring -->
+			<control type="group">
+				<visible>!String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<animation type="Visible"><effect type="fade" start="0" end="100" time="220"/></animation>
+				<control type="label"><left>40</left><top>548</top><width>700</width><height>70</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>FFE6FBFF</textcolor><label>$INFO[Window(Home).Property(ghost.food.left)]</label></control>
+				<control type="label"><left>40</left><top>616</top><width>700</width><height>34</height><align>center</align><font>Mono26</font><textcolor>9900ECFF</textcolor><label>$INFO[Window(Home).Property(ghost.food.name)]  [COLOR 6600ECFF]// thermal trace active[/COLOR]</label><visible>String.IsEmpty(Window(Home).Property(ghost.food.paused)) + String.IsEmpty(Window(Home).Property(ghost.food.warn))</visible></control>
+				<control type="label"><left>40</left><top>616</top><width>700</width><height>34</height><align>center</align><font>Mono26</font><textcolor>FFFF2A6D</textcolor><label>$INFO[Window(Home).Property(ghost.food.name)]  // ALMOST DONE</label><visible>String.IsEmpty(Window(Home).Property(ghost.food.paused)) + !String.IsEmpty(Window(Home).Property(ghost.food.warn))</visible></control>
+				<control type="label"><left>40</left><top>616</top><width>700</width><height>34</height><align>center</align><font>Mono26</font><textcolor>FFFF2A6D</textcolor><label>// PAUSED</label><visible>!String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible>
+					<animation effect="fade" start="100" end="25" time="700" condition="true" pulse="true">Conditional</animation></control>
+			</control>
+			<!-- terminal status line -->
+			<control type="label"><left>40</left><top>588</top><width>700</width><height>34</height><align>center</align><font>Mono26</font><textcolor>6600ECFF</textcolor><label>&gt; pick a snack, operator_</label><visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible></control>
+			<!-- presets (idle) -->
+			<control type="grouplist" id="9870">
+				<left>40</left><top>642</top><width>700</width><height>48</height>
+				<orientation>horizontal</orientation><align>center</align><itemgap>8</itemgap>
+				<visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<onup>noop</onup><ondown>9876</ondown>
+				<control type="button" id="9871">
+					<width>128</width><height>48</height>
+					<label>POPCORN</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,POPCORN,3)</onclick>
+				</control>
+				<control type="button" id="9872">
+					<width>128</width><height>48</height>
+					<label>RAMEN</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,RAMEN,4)</onclick>
+				</control>
+				<control type="button" id="9873">
+					<width>128</width><height>48</height>
+					<label>NUGGETS</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,NUGGETS,10)</onclick>
+				</control>
+				<control type="button" id="9874">
+					<width>128</width><height>48</height>
+					<label>FRIES</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,FRIES,15)</onclick>
+				</control>
+				<control type="button" id="9875">
+					<width>128</width><height>48</height>
+					<label>PIZZA</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,PIZZA,15)</onclick>
+				</control>
+			</control>
+			<control type="grouplist" id="9876">
+				<left>40</left><top>698</top><width>700</width><height>48</height>
+				<orientation>horizontal</orientation><align>center</align><itemgap>8</itemgap>
+				<visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<onup>9870</onup><ondown>9863</ondown>
+				<control type="button" id="9877">
+					<width>156</width><height>48</height>
+					<label>PIZZA ROLLS</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,PIZZA_ROLLS,7)</onclick>
+				</control>
+				<control type="button" id="9878">
+					<width>156</width><height>48</height>
+					<label>MOZZ STICKS</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,MOZZ_STICKS,7)</onclick>
+				</control>
+				<control type="button" id="9879">
+					<width>156</width><height>48</height>
+					<label>TATER TOTS</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,TATER_TOTS,12)</onclick>
+				</control>
+				<control type="button" id="9880">
+					<width>156</width><height>48</height>
+					<label>PRETZEL</label><font>font12</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus>
+					<texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,preset,PRETZEL,4)</onclick>
+				</control>
+			</control>
+			<!-- custom time slider (same look as the seek bar). Left/Right or -/+ ; hold to speed up -->
+			<control type="group">
+				<left>40</left><top>756</top><width>700</width><height>48</height>
+				<visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<control type="label"><left>0</left><top>0</top><width>86</width><height>48</height><aligny>center</aligny><font>font10</font><textcolor>9900ECFF</textcolor><label>CUSTOM</label></control>
+				<control type="button" id="9861">
+					<left>88</left><top>4</top><width>40</width><height>40</height><label>-</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus><texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,cdec)</onclick><onright>9863</onright><onleft>noop</onleft><onup>9876</onup><ondown>9881</ondown>
+				</control>
+				<control type="image"><left>132</left><top>4</top><width>460</width><height>40</height><texture>special://skin/media/ghost/food/cslider2/c$INFO[Window(Home).Property(ghost.food.cbar)].png</texture></control>
+				<control type="slider" id="9863">
+					<left>132</left><top>4</top><width>460</width><height>40</height>
+					<texturesliderbar>special://skin/media/ghost/seek2/hit460.png</texturesliderbar>
+					<textureslidernib>special://skin/media/ghost/seek2/head28.png</textureslidernib>
+					<textureslidernibfocus>special://skin/media/ghost/seek2/headf28.png</textureslidernibfocus>
+					<onup>9876</onup><ondown>9882</ondown>
+				</control>
+				<control type="button" id="9862">
+					<left>596</left><top>4</top><width>40</width><height>40</height><label>+</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_chip.png</texturefocus><texturenofocus colordiffuse="6600ECFF">special://skin/media/ghost/food/nr/nr_chip_line.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,cinc)</onclick><onleft>9863</onleft><onright>noop</onright><onup>9876</onup><ondown>9882</ondown>
+				</control>
+				<control type="label"><left>640</left><top>0</top><width>70</width><height>48</height><align>right</align><aligny>center</aligny><font>Mono26</font><textcolor>FFE6FBFF</textcolor><label>$INFO[Window(Home).Property(ghost.food.custom)]m</label></control>
+			</control>
+			<!-- action buttons -->
+			<control type="group">
+				<left>60</left><top>836</top><width>210</width><height>64</height><visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<control type="button" id="9881">
+					<left>0</left><top>0</top><width>210</width><height>64</height>
+					<label>ABORT</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FFE6FBFF">special://skin/media/ghost/food/nr/nr_btn.png</texturefocus>
+					<texturenofocus colordiffuse="CC05090F">special://skin/media/ghost/food/nr/nr_btn.png</texturenofocus>
+					<onclick>Dialog.Close(1190)</onclick><onright>9882</onright><onup>9863</onup>
+				</control>
+				<control type="image"><left>0</left><top>0</top><width>210</width><height>64</height><texture colordiffuse="FFE6FBFF">special://skin/media/ghost/food/nr/nr_btn_line.png</texture></control>
+			</control>
+			<control type="group">
+				<left>510</left><top>836</top><width>210</width><height>64</height><visible>String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<control type="button" id="9882">
+					<left>0</left><top>0</top><width>210</width><height>64</height>
+					<label>START</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FF00ECFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_btn.png</texturefocus>
+					<texturenofocus colordiffuse="CC05090F">special://skin/media/ghost/food/nr/nr_btn.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,cstart)</onclick><onleft>9881</onleft><onup>9863</onup>
+				</control>
+				<control type="image"><left>0</left><top>0</top><width>210</width><height>64</height><texture colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_btn_line.png</texture></control>
+			</control>
+			<control type="group">
+				<left>60</left><top>836</top><width>210</width><height>64</height><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<control type="button" id="9885">
+					<left>0</left><top>0</top><width>210</width><height>64</height>
+					<label>ABORT</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFFF2A6D</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FFFF2A6D">special://skin/media/ghost/food/nr/nr_btn.png</texturefocus>
+					<texturenofocus colordiffuse="CC05090F">special://skin/media/ghost/food/nr/nr_btn.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,cancel)</onclick><onclick>Dialog.Close(1190)</onclick><onright>9884</onright><onup>noop</onup>
+				</control>
+				<control type="image"><left>0</left><top>0</top><width>210</width><height>64</height><texture colordiffuse="FFFF2A6D">special://skin/media/ghost/food/nr/nr_btn_line.png</texture></control>
+			</control>
+			<control type="group">
+				<left>285</left><top>836</top><width>210</width><height>64</height><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active))</visible>
+				<control type="button" id="9884">
+					<left>0</left><top>0</top><width>210</width><height>64</height>
+					<label>+1:00</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FFE6FBFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FFE6FBFF">special://skin/media/ghost/food/nr/nr_btn.png</texturefocus>
+					<texturenofocus colordiffuse="CC05090F">special://skin/media/ghost/food/nr/nr_btn.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,add)</onclick><onleft>9885</onleft><onright condition="String.IsEmpty(Window(Home).Property(ghost.food.paused))">9883</onright><onright condition="!String.IsEmpty(Window(Home).Property(ghost.food.paused))">9886</onright><onup>noop</onup>
+				</control>
+				<control type="image"><left>0</left><top>0</top><width>210</width><height>64</height><texture colordiffuse="FFE6FBFF">special://skin/media/ghost/food/nr/nr_btn_line.png</texture></control>
+			</control>
+			<control type="group">
+				<left>510</left><top>836</top><width>210</width><height>64</height><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible>
+				<control type="button" id="9883">
+					<left>0</left><top>0</top><width>210</width><height>64</height>
+					<label>PAUSE</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FF00ECFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_btn.png</texturefocus>
+					<texturenofocus colordiffuse="CC05090F">special://skin/media/ghost/food/nr/nr_btn.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,pause)</onclick><onleft>9884</onleft><onup>noop</onup>
+				</control>
+				<control type="image"><left>0</left><top>0</top><width>210</width><height>64</height><texture colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_btn_line.png</texture></control>
+			</control>
+			<control type="group">
+				<left>510</left><top>836</top><width>210</width><height>64</height><visible>!String.IsEmpty(Window(Home).Property(ghost.food.active)) + !String.IsEmpty(Window(Home).Property(ghost.food.paused))</visible>
+				<control type="button" id="9886">
+					<left>0</left><top>0</top><width>210</width><height>64</height>
+					<label>RESUME</label><font>Mono26</font><align>center</align><aligny>center</aligny>
+					<textcolor>FF00ECFF</textcolor><focusedcolor>FF000000</focusedcolor>
+					<texturefocus colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_btn.png</texturefocus>
+					<texturenofocus colordiffuse="CC05090F">special://skin/media/ghost/food/nr/nr_btn.png</texturenofocus>
+					<onclick>RunScript(special://skin/scripts/ghost_food.py,pause)</onclick><onleft>9884</onleft><onup>noop</onup>
+				</control>
+				<control type="image"><left>0</left><top>0</top><width>210</width><height>64</height><texture colordiffuse="FF00ECFF">special://skin/media/ghost/food/nr/nr_btn_line.png</texture></control>
+			</control>
+		</control>
+	</controls>
+</window>

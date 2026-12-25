@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE netrunner routines: each one starts only if Home is open at second :00 of its minute,
+     and stops cleanly when it's done, when Home closes, or when a video starts. One clock per routine. -->
+<timers>
+	<timer>
+		<name>nr_jack_r</name>
+		<description>solo jack-in, right (minutes ending 0)</description>
+		<start reset="true">Window.IsActive(home) + !Player.HasVideo + String.EndsWith(System.Time(mm),0) + Integer.IsLess(System.Time(ss),1)</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nr_jack_r),20) | !Window.IsActive(home) | Player.HasVideo</stop>
+	</timer>
+	<timer>
+		<name>nr_jack_l</name>
+		<description>rival chase jack-in, left (minutes ending 2 / 8)</description>
+		<start reset="true">Window.IsActive(home) + !Player.HasVideo + [String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),8)] + Integer.IsLess(System.Time(ss),1)</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nr_jack_l),20) | !Window.IsActive(home) | Player.HasVideo</stop>
+	</timer>
+	<timer>
+		<name>nr_dive</name>
+		<description>screen dive (minutes ending 4 / 6)</description>
+		<start reset="true">Window.IsActive(home) + !Player.HasVideo + [String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6)] + Integer.IsLess(System.Time(ss),1)</start>
+		<stop>Integer.IsGreaterOrEqual(Skin.TimerElapsedSecs(nr_dive),24) | !Window.IsActive(home) | Player.HasVideo</stop>
+	</timer>
+</timers>

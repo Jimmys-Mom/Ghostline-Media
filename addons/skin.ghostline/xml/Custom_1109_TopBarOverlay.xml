@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- GHOSTLINE: Kodi's top "Seeking / Chapter" bar is retired. Seeking shows the bottom glow bar instead (DialogSeekBar). -->
+<window type="dialog" id="1109">
+	<visible>false</visible>
+	<controls />
+</window>

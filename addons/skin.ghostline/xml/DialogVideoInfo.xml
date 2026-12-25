@@ -1,0 +1,247 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE//MEDIA title page (generated) -->
+<window type="dialog">
+  <defaultcontrol always="true">9000</defaultcontrol>
+  <zorder>1</zorder>
+  <animation effect="fade" start="0" end="100" time="260">WindowOpen</animation>
+  <animation effect="fade" start="100" end="0" time="180">WindowClose</animation>
+  <controls>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF04050C">ghost/white.png</texture></control>
+    <control type="group"><visible>!String.IsEqual(ListItem.DBType,episode)</visible><control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime><texture background="true">$INFO[ListItem.Art(fanart)]</texture></control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart1)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),10) + Integer.IsLess(System.Time(ss),20) + !String.IsEmpty(ListItem.Art(fanart1))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart2)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),20) + Integer.IsLess(System.Time(ss),30) + !String.IsEmpty(ListItem.Art(fanart2))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart3)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),30) + Integer.IsLess(System.Time(ss),40) + !String.IsEmpty(ListItem.Art(fanart3))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart4)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),40) + Integer.IsLess(System.Time(ss),50) + !String.IsEmpty(ListItem.Art(fanart4))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart5)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),50) + Integer.IsLess(System.Time(ss),60) + !String.IsEmpty(ListItem.Art(fanart5))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control></control>
+    <control type="group"><visible>String.IsEqual(ListItem.DBType,episode)</visible><control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime><texture background="true">$INFO[ListItem.Art(tvshow.fanart)]</texture></control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart1)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),10) + Integer.IsLess(System.Time(ss),20) + !String.IsEmpty(ListItem.Art(tvshow.fanart1))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart2)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),20) + Integer.IsLess(System.Time(ss),30) + !String.IsEmpty(ListItem.Art(tvshow.fanart2))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart3)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),30) + Integer.IsLess(System.Time(ss),40) + !String.IsEmpty(ListItem.Art(tvshow.fanart3))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart4)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),40) + Integer.IsLess(System.Time(ss),50) + !String.IsEmpty(ListItem.Art(tvshow.fanart4))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart5)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),50) + Integer.IsLess(System.Time(ss),60) + !String.IsEmpty(ListItem.Art(tvshow.fanart5))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control></control>
+    <control type="image"><left>1100</left><top>110</top><width>720</width><height>405</height><aspectratio>scale</aspectratio><texture background="true">$INFO[ListItem.Art(thumb)]</texture><visible>String.IsEqual(ListItem.DBType,episode)</visible>
+      <animation effect="fade" start="0" end="100" time="400">WindowOpen</animation></control>
+
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_left.png</texture></control>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_bottom.png</texture></control>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>200</height><texture>ghost/grad_top.png</texture></control>
+    <control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_left.png</texture></control>
+    <!-- title block -->
+    <control type="group">
+      <animation effect="slide" start="-40,0" end="0,0" time="320" tween="cubic" easing="out">WindowOpen</animation>
+      <control type="label"><left>110</left><top>70</top><width>900</width><height>30</height><font>font10</font><textcolor>ghost_hot</textcolor>
+        <label>$VAR[GhostInfoTag]</label></control>
+      <control type="image"><left>110</left><top>110</top><width>780</width><height>240</height><aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$VAR[GhostInfoLogo]</texture></control>
+      <control type="textbox"><left>106</left><top>120</top><width>1100</width><height>230</height><font>font_MainMenu</font><textcolor>FFE6FBFF</textcolor><aligny>bottom</aligny>
+        <label>$VAR[GhostInfoTitle]</label><visible>String.IsEmpty(ListItem.Art(clearlogo)) + String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
+      <control type="label"><left>110</left><top>366</top><width>1100</width><height>40</height><font>font13</font><textcolor>ghost_accent</textcolor>
+        <label>$INFO[ListItem.Season,SEASON ,]$INFO[ListItem.Episode,  ·  EPISODE ,]$INFO[ListItem.Title,  ·  ,]</label><visible>String.IsEqual(ListItem.DBType,episode)</visible></control>
+      <control type="label"><left>110</left><top>366</top><width>1150</width><height>36</height><font>Mono26</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Year,,   ]$INFO[ListItem.Duration(mins),, MIN   ]$INFO[ListItem.Rating,, /10   ]$INFO[ListItem.Mpaa,,   ]$INFO[ListItem.Property(TotalSeasons),, SEASONS   ]$INFO[ListItem.Genre]</label><visible>!String.IsEqual(ListItem.DBType,episode)</visible></control>
+      <control type="label"><left>110</left><top>408</top><width>1150</width><height>36</height><font>Mono26</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Duration(mins),, MIN   ]$INFO[ListItem.Rating,, /10   ]$INFO[ListItem.Premiered]</label><visible>String.IsEqual(ListItem.DBType,episode)</visible></control>
+      <control type="label"><left>110</left><top>450</top><width>1100</width><height>34</height><font>font12</font><textcolor>FFE6FBFF</textcolor>
+        <label>[I]$INFO[ListItem.Tagline][/I]</label></control>
+      <control type="textbox"><left>110</left><top>490</top><width>960</width><height>150</height><font>font12</font><textcolor>DDE6FBFF</textcolor>
+        <label>$INFO[ListItem.Plot]</label><autoscroll delay="8000" time="3000" repeat="10000">true</autoscroll></control>
+      <control type="label"><left>110</left><top>644</top><width>1100</width><height>30</height><font>font10</font><textcolor>99E6FBFF</textcolor>
+        <label>$INFO[ListItem.Director,DIRECTED BY  ,]$INFO[ListItem.Studio,     STUDIO  ,]</label></control>
+      <control type="progress"><left>110</left><top>682</top><width>420</width><height>6</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+      <control type="label"><left>546</left><top>668</top><width>500</width><height>30</height><font>font10</font><textcolor>ghost_hot</textcolor><label>$INFO[ListItem.PercentPlayed,,% WATCHED]$INFO[ListItem.EndTimeResume,   ·   ENDS AT ,]</label><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+    </control>
+    <!-- buttons: Netflix-style - one solid primary action + round icon actions, hint line under the focused one -->
+    <control type="grouplist" id="9000">
+      <animation effect="slide" start="0,40" end="0,0" time="360" delay="80" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="fade" start="0" end="100" time="300" delay="80">WindowOpen</animation>
+      <left>110</left><top>704</top><width>1700</width><height>92</height>
+      <orientation>horizontal</orientation><itemgap>20</itemgap>
+      <ondown>51</ondown><onup>noop</onup>
+      <control type="button" id="9001">
+        <width min="270" max="460">auto</width><height>80</height><textoffsetx>92</textoffsetx>
+        <font>font13</font><align>left</align><aligny>center</aligny>
+        <textcolor>FF05080D</textcolor><focusedcolor>FF05080D</focusedcolor>
+        <texturefocus border="100,0,40,0">ghost/btn2/primary_f.png</texturefocus>
+        <texturenofocus border="100,0,40,0">ghost/btn2/primary_nf.png</texturenofocus>
+        <label>RESUME</label><onclick>Dialog.Close(movieinformation,true)</onclick><onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick><visible>!String.IsEmpty(ListItem.FileNameAndPath) + !String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        <animation effect="zoom" start="100" end="104" center="auto" time="180" tween="cubic" easing="out">Focus</animation>
+        <animation effect="zoom" start="104" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9002">
+        <width min="270" max="460">auto</width><height>80</height><textoffsetx>92</textoffsetx>
+        <font>font13</font><align>left</align><aligny>center</aligny>
+        <textcolor>FF05080D</textcolor><focusedcolor>FF05080D</focusedcolor>
+        <texturefocus border="100,0,40,0">ghost/btn2/primary_f.png</texturefocus>
+        <texturenofocus border="100,0,40,0">ghost/btn2/primary_nf.png</texturenofocus>
+        <label>$VAR[GhostPlayLabel]</label><onclick>Dialog.Close(movieinformation,true)</onclick><onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick><visible>!String.IsEmpty(ListItem.FileNameAndPath) + !String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + !Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        <animation effect="zoom" start="100" end="104" center="auto" time="180" tween="cubic" easing="out">Focus</animation>
+        <animation effect="zoom" start="104" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9003">
+        <width min="270" max="460">auto</width><height>80</height><textoffsetx>92</textoffsetx>
+        <font>font13</font><align>left</align><aligny>center</aligny>
+        <textcolor>FF05080D</textcolor><focusedcolor>FF05080D</focusedcolor>
+        <texturefocus border="100,0,40,0">ghost/btn2/primary2_f.png</texturefocus>
+        <texturenofocus border="100,0,40,0">ghost/btn2/primary2_nf.png</texturenofocus>
+        <label>EPISODES</label><onclick>Dialog.Close(movieinformation,true)</onclick><onclick>ActivateWindow(Videos,videodb://tvshows/titles/$INFO[ListItem.DBID]/,return)</onclick><visible>String.IsEqual(ListItem.DBType,tvshow)</visible>
+        <animation effect="zoom" start="100" end="104" center="auto" time="180" tween="cubic" easing="out">Focus</animation>
+        <animation effect="zoom" start="104" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9006">
+        <width>80</width><height>80</height><label></label><font></font>
+        <texturefocus>ghost/btn2/restart_f.png</texturefocus>
+        <texturenofocus>ghost/btn2/restart_nf.png</texturenofocus>
+        <onclick>Dialog.Close(movieinformation,true)</onclick><onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath],noresume)</onclick><visible>!String.IsEmpty(ListItem.FileNameAndPath) + !String.IsEqual(ListItem.DBType,tvshow) + !String.IsEqual(ListItem.DBType,season) + Integer.IsGreater(ListItem.PercentPlayed,0)</visible>
+        <animation effect="zoom" start="100" end="112" center="auto" time="180" tween="back" easing="out">Focus</animation>
+        <animation effect="zoom" start="112" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9007">
+        <width>80</width><height>80</height><label></label><font></font>
+        <texturefocus>ghost/btn2/episodes_f.png</texturefocus>
+        <texturenofocus>ghost/btn2/episodes_nf.png</texturenofocus>
+        <onclick>Dialog.Close(movieinformation,true)</onclick><onclick>ActivateWindow(Videos,videodb://tvshows/titles/$INFO[ListItem.TvShowDBID]$INFO[ListItem.Property(ghost.tvshowid)]/$INFO[ListItem.Season]/,return)</onclick><visible>String.IsEqual(ListItem.DBType,episode)</visible>
+        <animation effect="zoom" start="100" end="112" center="auto" time="180" tween="back" easing="out">Focus</animation>
+        <animation effect="zoom" start="112" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9004">
+        <width>80</width><height>80</height><label></label><font></font>
+        <texturefocus>ghost/btn2/trailer_f.png</texturefocus>
+        <texturenofocus>ghost/btn2/trailer_nf.png</texturenofocus>
+        <onclick>RunScript(special://skin/scripts/ghost_web.py,trailer,$ESCINFO[Window(home).Property(ghost.trailer)],$ESCINFO[ListItem.Title],$ESCINFO[ListItem.TVShowTitle],$INFO[ListItem.Year])</onclick><visible>!String.IsEmpty(Window(home).Property(ghost.trailer)) | [!System.Platform.Android + !{IS_EP}]</visible>
+        <animation effect="zoom" start="100" end="112" center="auto" time="180" tween="back" easing="out">Focus</animation>
+        <animation effect="zoom" start="112" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9005">
+        <width>80</width><height>80</height><label></label><font></font>
+        <texturefocus>ghost/btn2/check_f.png</texturefocus>
+        <texturenofocus>ghost/btn2/check_nf.png</texturenofocus>
+        <onclick>SetProperty(ghost.togglewatched,$INFO[ListItem.DBType]:$INFO[ListItem.DBID],home)</onclick><visible>!String.IsEmpty(ListItem.DBID) + !Integer.IsGreater(ListItem.PlayCount,0)</visible>
+        <animation effect="zoom" start="100" end="112" center="auto" time="180" tween="back" easing="out">Focus</animation>
+        <animation effect="zoom" start="112" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+      <control type="button" id="9008">
+        <width>80</width><height>80</height><label></label><font></font>
+        <texturefocus>ghost/btn2/check_f.png</texturefocus>
+        <texturenofocus>ghost/btn2/watched_nf.png</texturenofocus>
+        <onclick>SetProperty(ghost.togglewatched,$INFO[ListItem.DBType]:$INFO[ListItem.DBID],home)</onclick><visible>!String.IsEmpty(ListItem.DBID) + Integer.IsGreater(ListItem.PlayCount,0)</visible>
+        <animation effect="zoom" start="100" end="112" center="auto" time="180" tween="back" easing="out">Focus</animation>
+        <animation effect="zoom" start="112" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+      </control>
+    </control>
+    <control type="label"><left>112</left><top>800</top><width>1200</width><height>30</height><font>font10</font><textcolor>ghost_accent</textcolor>
+      <label>$VAR[GhostBtnHint]</label>
+      <animation effect="fade" start="0" end="100" time="200">VisibleChange</animation></control>
+    <!-- cast -->
+    <control type="label"><left>110</left><top>842</top><width>800</width><height>40</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+      <label>[COLOR ghost_hot]//[/COLOR]  CAST$VAR[GhostCastHint]</label><visible>Integer.IsGreater(Container(51).NumItems,0)</visible></control>
+    <control type="list" id="51">
+      <content>plugin://plugin.video.ghostline/?mode=cast&amp;type=$INFO[ListItem.DBType]&amp;id=$INFO[ListItem.DBID]</content>
+      <onclick>RunScript(special://skin/scripts/ghost_web.py,google,$ESCINFO[ListItem.Label])</onclick>
+      <animation effect="slide" start="0,40" end="0,0" time="400" delay="160" tween="cubic" easing="out">WindowOpen</animation>
+      <animation effect="fade" start="0" end="100" time="340" delay="160">WindowOpen</animation>
+      <left>110</left><top>884</top><width>1810</width><height>196</height>
+      <orientation>horizontal</orientation><onup>9000</onup><ondown>noop</ondown>
+      <scrolltime tween="cubic" easing="out">220</scrolltime>
+      <itemlayout width="150" height="230">
+        <control type="image"><left>0</left><top>0</top><width>130</width><height>130</height><aspectratio>scale</aspectratio><texture background="true" fallback="DefaultActor.png" diffuse="ghost/circle_mask.png">$INFO[ListItem.Icon]</texture><colordiffuse>BBFFFFFF</colordiffuse></control>
+        <control type="label"><left>0</left><top>138</top><width>130</width><height>28</height><font>font10</font><textcolor>FFE6FBFF</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control>
+        <control type="label"><left>0</left><top>164</top><width>130</width><height>26</height><font>font10</font><textcolor>99E6FBFF</textcolor><align>center</align><label>$INFO[ListItem.Label2]</label></control>
+      </itemlayout>
+      <focusedlayout width="150" height="230">
+        <control type="image"><left>-4</left><top>-4</top><width>138</width><height>138</height><texture colordiffuse="ghost_accent">ghost/circle_fill.png</texture><visible>Control.HasFocus(50)</visible></control>
+        <control type="image"><left>0</left><top>0</top><width>130</width><height>130</height><aspectratio>scale</aspectratio><texture background="true" fallback="DefaultActor.png" diffuse="ghost/circle_mask.png">$INFO[ListItem.Icon]</texture></control>
+        <control type="label"><left>0</left><top>138</top><width>130</width><height>28</height><font>font10</font><textcolor>ghost_accent</textcolor><align>center</align><label>$INFO[ListItem.Label]</label></control>
+        <control type="label"><left>0</left><top>164</top><width>130</width><height>26</height><font>font10</font><textcolor>99E6FBFF</textcolor><align>center</align><label>$INFO[ListItem.Label2]</label></control>
+      </focusedlayout>
+    </control>
+    <control type="button" id="9099">
+      <left>26</left><top>40</top><width>64</width><height>64</height><label></label><font></font>
+      <onclick>Action(Back)</onclick><ondown condition="Control.IsVisible(9095)">9095</ondown><ondown condition="!Control.IsVisible(9095)">9000</ondown><onright>9000</onright>
+      <texturefocus>ghost/btn2/back_f.png</texturefocus><texturenofocus>ghost/btn2/back_nf.png</texturenofocus>
+      <visible>!System.Platform.Android</visible>
+      <animation effect="zoom" start="100" end="110" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
+      <animation effect="zoom" start="110" end="100" center="auto" time="140" tween="cubic" easing="out">Unfocus</animation>
+    </control>
+    <control type="button" id="9095">
+      <left>26</left><top>116</top><width>64</width><height>64</height><label></label><font></font>
+      <onclick>Dialog.Close(all,true)</onclick><onclick>ActivateWindow(home)</onclick><onup>9099</onup><ondown>9000</ondown><onright>9000</onright>
+      <texturefocus>ghost/btn2/home_f.png</texturefocus><texturenofocus>ghost/btn2/home_nf.png</texturenofocus>
+      <visible>!System.Platform.Android + Window.IsActive(videos)</visible>
+      <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+      <animation effect="zoom" start="100" end="110" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
+      <animation effect="zoom" start="110" end="100" center="auto" time="140" tween="cubic" easing="out">Unfocus</animation>
+    </control>
+    <!-- Kodi needs these ids to exist; kept hidden -->
+    <control type="list" id="50"><left>0</left><top>0</top><width>1</width><height>1</height><visible>false</visible><itemlayout width="1" height="1"/><focusedlayout width="1" height="1"/></control>
+
+    <!-- cyberpsychosis glitch + defragmentation (~1.5 s) -->
+    <control type="group"><visible>[[[String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),7) | Integer.IsEqual(System.Time(ss),8)]] | [[String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),26) | Integer.IsEqual(System.Time(ss),27)]] | [[String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),44) | Integer.IsEqual(System.Time(ss),45)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),3) | Integer.IsEqual(System.Time(ss),4)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),18) | Integer.IsEqual(System.Time(ss),19)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),41) | Integer.IsEqual(System.Time(ss),42)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),53) | Integer.IsEqual(System.Time(ss),54)]]] + !Player.HasVideo</visible>
+      <animation effect="fade" start="100" end="0" time="180" delay="1350">Visible</animation><animation effect="fade" start="100" end="0" time="0">Hidden</animation>
+      <control type="multiimage"><left>0</left><top>0</top><width>1920</width><height>1080</height>
+        <imagepath>special://skin/media/ghost/glitch/</imagepath><timeperimage>70</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>true</randomize>
+        <animation effect="slide" start="-24,0" end="18,0" time="90" tween="bounce" condition="true" loop="true" reversible="false">Conditional</animation>
+        <animation effect="fade" start="100" end="0" time="200" delay="560">Visible</animation></control>
+      <control type="label"><left>0</left><top>500</top><width>1920</width><height>60</height><align>center</align><font>Mono26</font><textcolor>ghost_hot</textcolor>
+        <label>// NEURAL DESYNC  ::  CYBERPSYCHOSIS WARNING</label>
+        <animation effect="slide" start="-30,0" end="30,0" time="60" condition="true" loop="true" reversible="false">Conditional</animation>
+        <animation effect="fade" start="0" end="100" time="40" delay="100">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="120" delay="600">Visible</animation></control>
+      <control type="multiimage"><left>0</left><top>0</top><width>1920</width><height>1080</height>
+        <imagepath>special://skin/media/ghost/defrag/</imagepath><timeperimage>70</timeperimage><fadetime>0</fadetime><loop>no</loop><randomize>false</randomize></control>
+      <control type="label"><left>0</left><top>500</top><width>1920</width><height>60</height><align>center</align><font>Mono26</font><textcolor>ghost_accent</textcolor>
+        <label>// DEFRAGMENTING NEURAL CACHE  ::  SECTORS REALIGNED</label>
+        <animation effect="fade" start="0" end="0" time="600">Visible</animation>
+        <animation effect="fade" start="0" end="100" time="150" delay="600">Visible</animation></control>
+    </control>
+
+    <control type="button" id="8"><visible>false</visible></control>
+    <control type="button" id="11"><visible>false</visible></control>
+  </controls>
+</window>

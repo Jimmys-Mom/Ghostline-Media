@@ -1,0 +1,117 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE // SYSTEM hub: everyday settings first, Kodi's full settings underneath -->
+<window>
+	<defaultcontrol always="true">9100</defaultcontrol>
+	<onload>RunScript(special://skin/scripts/ghost_settings.py,refresh)</onload>
+	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="220"/></animation>
+	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160"/></animation>
+	<controls>
+		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF04050C">ghost/white.png</texture></control>
+		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="40FFFFFF">ghost/grad_left.png</texture></control>
+		<control type="label"><left>120</left><top>50</top><width>1200</width><height>90</height><font>GhostMono54</font><textcolor>ghost_accent</textcolor><label>[COLOR ghost_hot]//[/COLOR] SYSTEM</label></control>
+		<control type="label"><left>114</left><top>124</top><width>1200</width><height>36</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor><label>GHOSTLINE BUILD $INFO[Window(Home).Property(ghost.set.version)]  ::  BACK TO RETURN</label></control>
+		<control type="label"><right>110</right><top>50</top><width>500</width><height>90</height><align>right</align><font>font_clock</font><textcolor>FFE6FBFF</textcolor><label>$INFO[System.Time]</label></control>
+		<control type="image"><left>110</left><top>168</top><width>1700</width><height>1</height><texture colordiffuse="3300ECFF">ghost/white.png</texture></control>
+		<control type="image"><left>110</left><top>166</top><width>160</width><height>3</height><texture colordiffuse="ghost_hot">ghost/white.png</texture></control>
+		<control type="button" id="9721">
+			<left>40</left><top>62</top><width>60</width><height>60</height><label></label><font></font>
+			<texturefocus>ghost/nav/arrow_l_f.png</texturefocus><texturenofocus>ghost/nav/arrow_l_nf.png</texturenofocus>
+			<onclick>Back</onclick>
+			<onright>9100</onright><ondown>9100</ondown><onleft>noop</onleft><onup>noop</onup>
+		</control>
+		<!-- big card: the everyday settings -->
+		<control type="button" id="9100">
+			<left>110</left><top>210</top><width>1700</width><height>190</height>
+			<label></label><font></font>
+			<texturefocus colordiffuse="1A00ECFF">ghost/white.png</texturefocus><texturenofocus colordiffuse="CC070A14">ghost/white.png</texturenofocus>
+			<onclick>ActivateWindow(1191)</onclick>
+			<ondown>9000</ondown><onup>9721</onup><onleft>9721</onleft><onright>noop</onright>
+		</control>
+		<control type="group">
+			<left>110</left><top>210</top>
+			<control type="image"><left>0</left><top>0</top><width>1700</width><height>190</height><texture border="6" colordiffuse="2600ECFF">ghost/frame.png</texture><visible>!Control.HasFocus(9100)</visible></control>
+			<control type="image"><left>0</left><top>0</top><width>1700</width><height>190</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture><visible>Control.HasFocus(9100)</visible></control>
+			<control type="image"><left>0</left><top>0</top><width>8</width><height>190</height><texture colordiffuse="ghost_hot">ghost/white.png</texture></control>
+			<control type="image"><left>48</left><top>45</top><width>100</width><height>100</height><aspectratio>keep</aspectratio><texture colordiffuse="ghost_accent">ghost/nav/cog_f.png</texture></control>
+			<control type="label"><left>190</left><top>36</top><width>1400</width><height>60</height><font>GhostMono54</font><textcolor>FFE6FBFF</textcolor><label>GHOSTLINE SETTINGS</label></control>
+			<control type="label"><left>192</left><top>104</top><width>1450</width><height>40</height><font>GhostMono24</font><textcolor>CCE6FBFF</textcolor><label>Subtitles · audio language · auto-play · skip intros · accent color · interface size · sleep timer · library</label></control>
+			<control type="label"><right>60</right><top>70</top><width>300</width><height>50</height><align>right</align><font>Mono26</font><textcolor>ghost_accent</textcolor><label>OPEN  ›</label><visible>Control.HasFocus(9100)</visible></control>
+		</control>
+		<control type="label"><left>110</left><top>440</top><width>1200</width><height>50</height><font>Mono26</font><textcolor>ghost_hot</textcolor><label>//  ADVANCED  [COLOR 88E6FBFF]::  every Kodi setting[/COLOR]</label></control>
+		<control type="panel" id="9000">
+			<left>110</left><top>500</top><width>1720</width><height>380</height>
+			<orientation>vertical</orientation><scrolltime tween="cubic" easing="out">200</scrolltime>
+			<onup>9100</onup><ondown>noop</ondown>
+				<itemlayout width="340" height="180">
+					<control type="group">
+					<control type="image"><left>0</left><top>0</top><width>320</width><height>160</height><texture colordiffuse="CC070A14">ghost/white.png</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>320</width><height>160</height><texture border="6" colordiffuse="2600ECFF">ghost/frame.png</texture></control>
+					<control type="image"><left>22</left><top>22</top><width>52</width><height>52</height><aspectratio>keep</aspectratio><texture colordiffuse="CCE6FBFF">$INFO[ListItem.Icon]</texture></control>
+					<control type="label"><left>22</left><top>88</top><width>280</width><height>34</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><left>22</left><top>120</top><width>280</width><height>26</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="340" height="180">
+					<control type="group"><animation effect="zoom" start="100" end="104" center="160,80" time="140" tween="cubic" easing="out">Focus</animation>
+					<control type="image"><left>0</left><top>0</top><width>320</width><height>160</height><texture colordiffuse="1A00ECFF">ghost/white.png</texture></control>
+					<control type="image"><left>0</left><top>0</top><width>320</width><height>160</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+					<control type="image"><left>22</left><top>22</top><width>52</width><height>52</height><aspectratio>keep</aspectratio><texture colordiffuse="ghost_accent">$INFO[ListItem.Icon]</texture></control>
+					<control type="label"><left>22</left><top>88</top><width>280</width><height>34</height><font>Mono26</font><textcolor>ghost_accent</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><left>22</left><top>120</top><width>280</width><height>26</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
+					</control>
+				</focusedlayout>
+				<content>
+					<item>
+						<label>PLAYER</label><label2>Playback, subtitles, discs</label2>
+						<onclick>ActivateWindow(PlayerSettings)</onclick>
+						<icon>icons/settings/player.png</icon>
+					</item>
+					<item>
+						<label>MEDIA</label><label2>Library, sources, artwork</label2>
+						<onclick>ActivateWindow(MediaSettings)</onclick>
+						<icon>icons/settings/media.png</icon>
+					</item>
+					<item>
+						<label>INTERFACE</label><label2>Skin, language, region</label2>
+						<onclick>ActivateWindow(InterfaceSettings)</onclick>
+						<icon>icons/settings/interface.png</icon>
+					</item>
+					<item>
+						<label>SYSTEM</label><label2>Display, audio, input, power</label2>
+						<onclick>ActivateWindow(SystemSettings)</onclick>
+						<icon>icons/settings/system.png</icon>
+					</item>
+					<item>
+						<label>SERVICES</label><label2>Network, remote control, AirPlay</label2>
+						<onclick>ActivateWindow(ServiceSettings)</onclick>
+						<icon>icons/settings/network.png</icon>
+					</item>
+					<item>
+						<label>ADD-ONS</label><label2>Install, update, manage</label2>
+						<onclick>ActivateWindow(addonbrowser)</onclick>
+						<icon>icons/settings/addons.png</icon>
+					</item>
+					<item>
+						<label>FILE MANAGER</label><label2>Browse files and drives</label2>
+						<onclick>ActivateWindow(filemanager)</onclick>
+						<icon>icons/settings/filemanager.png</icon>
+					</item>
+					<item>
+						<label>SYSTEM INFO</label><label2>Hardware, storage, version</label2>
+						<onclick>ActivateWindow(systeminfo)</onclick>
+						<icon>icons/settings/sysinfo.png</icon>
+					</item>
+					<item>
+						<label>EVENT LOG</label><label2>What Kodi has been doing</label2>
+						<onclick>ActivateWindow(eventlog)</onclick>
+						<icon>icons/settings/eventlog.png</icon>
+					</item>
+					<item>
+						<label>PROFILES</label><label2>Users and logins</label2>
+						<onclick>ActivateWindow(Profiles)</onclick>
+						<icon>icons/settings/profiles.png</icon>
+					</item>
+				</content>
+		</control>
+	</controls>
+</window>

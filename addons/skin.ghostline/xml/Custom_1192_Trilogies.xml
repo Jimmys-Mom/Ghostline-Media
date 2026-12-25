@@ -1,0 +1,113 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE // COLLECTIONS: every movie collection you own 2+ films of; pick one and its films unfold below in release order -->
+<window type="window" id="1192">
+	<defaultcontrol always="true">600</defaultcontrol>
+	<onload>ClearProperty(ghost.trilogy,home)</onload>
+	<onunload>ClearProperty(ghost.trilogy,home)</onunload>
+	<animation type="WindowOpen" reversible="false"><effect type="fade" start="0" end="100" time="220"/></animation>
+	<animation type="WindowClose" reversible="false"><effect type="fade" start="100" end="0" time="160"/></animation>
+	<controls>
+		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF04050C">ghost/white.png</texture></control>
+		<!-- faint backdrop of whatever is selected -->
+		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><aspectratio>scale</aspectratio><fadetime>400</fadetime>
+			<texture background="true" colordiffuse="2EFFFFFF">$INFO[Container(600).ListItem.Art(fanart)]</texture><visible>!!String.IsEmpty(Window(Home).Property(ghost.trilogy))</visible></control>
+		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><aspectratio>scale</aspectratio><fadetime>400</fadetime>
+			<texture background="true" colordiffuse="38FFFFFF">$INFO[Container(700).ListItem.Art(fanart)]</texture><visible>!String.IsEmpty(Window(Home).Property(ghost.trilogy))</visible></control>
+		<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="66FFFFFF">ghost/grad_left.png</texture></control>
+		<control type="image"><left>0</left><top>540</top><width>1920</width><height>540</height><texture>ghost/grad_bottom.png</texture></control>
+		<control type="button" id="9721">
+			<left>40</left><top>62</top><width>60</width><height>60</height><label></label><font></font>
+			<texturefocus>ghost/nav/arrow_l_f.png</texturefocus><texturenofocus>ghost/nav/arrow_l_nf.png</texturenofocus>
+			<onclick>Back</onclick><ondown>600</ondown><onright>600</onright><onleft>noop</onleft><onup>noop</onup>
+		</control>
+		<control type="label"><left>120</left><top>50</top><width>1200</width><height>90</height><font>GhostMono54</font><textcolor>ghost_accent</textcolor><label>[COLOR ghost_hot]//[/COLOR] COLLECTIONS</label></control>
+		<control type="label"><left>124</left><top>126</top><width>1500</width><height>36</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor>
+			<label>PICK A COLLECTION  ::  ITS FILMS UNFOLD IN RELEASE ORDER  ::  BACK TO RETURN</label><visible>!!String.IsEmpty(Window(Home).Property(ghost.trilogy))</visible></control>
+		<control type="label"><left>124</left><top>126</top><width>1500</width><height>36</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor>
+			<label>$INFO[Container(600).ListItem.Label]  ::  $INFO[Container(600).ListItem.Label2]  ::  UP FOR ALL COLLECTIONS</label><visible>!String.IsEmpty(Window(Home).Property(ghost.trilogy))</visible></control>
+		<control type="label"><right>110</right><top>50</top><width>500</width><height>90</height><align>right</align><font>font_clock</font><textcolor>FFE6FBFF</textcolor><label>$INFO[System.Time]</label></control>
+		<control type="image"><left>110</left><top>176</top><width>1700</width><height>1</height><texture colordiffuse="3300ECFF">ghost/white.png</texture></control>
+		<control type="image"><left>110</left><top>174</top><width>160</width><height>3</height><texture colordiffuse="ghost_hot">ghost/white.png</texture></control>
+		<!-- the trilogies (shrink up out of the way once one is opened) -->
+		<control type="group">
+			<left>90</left><top>210</top>
+			<animation type="Conditional" condition="!String.IsEmpty(Window(Home).Property(ghost.trilogy))" reversible="true"><effect type="zoom" start="100" end="58" center="20,0" time="420" tween="cubic" easing="inout"/><effect type="fade" start="100" end="75" time="420"/></animation>
+			<control type="list" id="600">
+				<left>0</left><top>0</top><width>1760</width><height>490</height>
+				<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">320</scrolltime>
+				<onup>9721</onup><onleft>noop</onleft><onright>noop</onright>
+				<ondown condition="!String.IsEmpty(Window(Home).Property(ghost.trilogy))">700</ondown>
+				<onclick>SetProperty(ghost.trilogy,$INFO[Container(600).ListItem.Property(setid)],home)</onclick>
+				<onclick>SetFocus(700)</onclick>
+				<itemlayout width="300" height="480">
+					<control type="group">
+						<control type="image"><left>20</left><top>0</top><width>260</width><height>390</height><texture colordiffuse="FF0A0D16">ghost/white.png</texture></control>
+						<control type="image"><left>20</left><top>0</top><width>260</width><height>390</height><aspectratio>scale</aspectratio><texture background="true">$INFO[ListItem.Art(poster)]</texture></control>
+						
+						<control type="label"><left>20</left><top>404</top><width>260</width><height>36</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor><label>$INFO[ListItem.Label]</label><scroll>false</scroll></control>
+						<control type="label"><left>20</left><top>440</top><width>260</width><height>30</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="300" height="480">
+					<control type="group"><animation effect="zoom" start="100" end="106" center="150,195" time="200" tween="cubic" easing="out">Focus</animation>
+						<control type="image"><left>20</left><top>0</top><width>260</width><height>390</height><texture colordiffuse="FF0A0D16">ghost/white.png</texture></control>
+						<control type="image"><left>20</left><top>0</top><width>260</width><height>390</height><aspectratio>scale</aspectratio><texture background="true">$INFO[ListItem.Art(poster)]</texture></control>
+						<control type="image"><left>15</left><top>-5</top><width>270</width><height>400</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+						<control type="label"><left>20</left><top>404</top><width>260</width><height>36</height><font>Mono26</font><textcolor>ghost_accent</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control>
+						<control type="label"><left>20</left><top>440</top><width>260</width><height>30</height><font>GhostMono24</font><textcolor>88E6FBFF</textcolor><label>$INFO[ListItem.Label2]</label></control>
+					</control>
+				</focusedlayout>
+				<content>plugin://plugin.video.ghostline/?mode=sets</content>
+			</control>
+			<control type="label"><left>20</left><top>160</top><width>1600</width><height>60</height><font>Mono26</font><textcolor>88E6FBFF</textcolor>
+				<label>[COLOR ghost_hot]//[/COLOR]  NO COLLECTIONS YET  ::  THEY SHOW UP HERE WHEN YOU OWN 2+ FILMS OF A SERIES</label>
+				<visible>!Integer.IsGreater(Container(600).NumItems,0) + !Container(600).IsUpdating</visible></control>
+		</control>
+		<!-- the films of the opened trilogy, unfolding below -->
+		<control type="group">
+			<left>90</left><top>520</top>
+			<visible>!String.IsEmpty(Window(Home).Property(ghost.trilogy))</visible>
+			<animation type="Visible"><effect type="fade" start="0" end="100" time="380"/><effect type="zoom" start="80" end="100" center="160,0" time="460" tween="cubic" easing="out"/><effect type="slide" start="0,-140" end="0,0" time="460" tween="cubic" easing="out"/></animation>
+			<animation type="Hidden"><effect type="fade" start="100" end="0" time="200"/><effect type="slide" start="0,0" end="0,-80" time="220" tween="cubic" easing="in"/></animation>
+			<control type="list" id="700">
+				<left>0</left><top>0</top><width>1150</width><height>480</height>
+				<orientation>horizontal</orientation><scrolltime tween="cubic" easing="out">360</scrolltime>
+				<onup>ClearProperty(ghost.trilogy,home)</onup><onup>SetFocus(600)</onup>
+				<onleft>noop</onleft><onright>noop</onright><ondown>noop</ondown>
+				<onclick>Action(Info)</onclick>
+				<itemlayout width="290" height="470">
+					<control type="group">
+						<control type="image"><left>20</left><top>0</top><width>250</width><height>375</height><texture colordiffuse="FF0A0D16">ghost/white.png</texture></control>
+						<control type="image"><left>20</left><top>0</top><width>250</width><height>375</height><aspectratio>scale</aspectratio><texture background="true">$INFO[ListItem.Art(poster)]</texture></control>
+						<control type="progress"><left>20</left><top>370</top><width>250</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+						<control type="image"><left>226</left><top>10</top><width>34</width><height>34</height><texture colordiffuse="ghost_accent">ghost/nav/node_on.png</texture><visible>Integer.IsGreater(ListItem.PlayCount,0)</visible></control>
+						
+						<control type="label"><left>20</left><top>388</top><width>250</width><height>34</height><font>GhostMono24</font><textcolor>ghost_hot</textcolor><label>$INFO[ListItem.Label2]</label></control>
+						<control type="label"><left>20</left><top>420</top><width>250</width><height>36</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor><label>$INFO[ListItem.Label]</label><scroll>false</scroll></control>
+					</control>
+				</itemlayout>
+				<focusedlayout width="290" height="470">
+					<control type="group"><animation effect="zoom" start="100" end="107" center="145,187" time="220" tween="cubic" easing="out">Focus</animation>
+						<control type="image"><left>20</left><top>0</top><width>250</width><height>375</height><texture colordiffuse="FF0A0D16">ghost/white.png</texture></control>
+						<control type="image"><left>20</left><top>0</top><width>250</width><height>375</height><aspectratio>scale</aspectratio><texture background="true">$INFO[ListItem.Art(poster)]</texture></control>
+						<control type="progress"><left>20</left><top>370</top><width>250</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+						<control type="image"><left>226</left><top>10</top><width>34</width><height>34</height><texture colordiffuse="ghost_accent">ghost/nav/node_on.png</texture><visible>Integer.IsGreater(ListItem.PlayCount,0)</visible></control>
+						<control type="image"><left>15</left><top>-5</top><width>260</width><height>385</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+						<control type="label"><left>20</left><top>388</top><width>250</width><height>34</height><font>GhostMono24</font><textcolor>ghost_hot</textcolor><label>$INFO[ListItem.Label2]</label></control>
+						<control type="label"><left>20</left><top>420</top><width>250</width><height>36</height><font>Mono26</font><textcolor>ghost_accent</textcolor><label>$INFO[ListItem.Label]</label><scroll>true</scroll></control>
+					</control>
+				</focusedlayout>
+				<content>plugin://plugin.video.ghostline/?mode=setmovies&amp;id=$INFO[Window(Home).Property(ghost.trilogy)]</content>
+			</control>
+			<!-- details of the selected film -->
+			<control type="group">
+				<left>1200</left><top>0</top><width>560</width>
+				<control type="label"><left>0</left><top>0</top><width>560</width><height>44</height><font>GhostMono24</font><textcolor>ghost_hot</textcolor><label>$INFO[Container(700).ListItem.Label2]</label></control>
+				<control type="textbox"><left>0</left><top>40</top><width>560</width><height>100</height><font>Mono31</font><textcolor>FFE6FBFF</textcolor><label>$INFO[Container(700).ListItem.Label]</label></control>
+				<control type="label"><left>0</left><top>140</top><width>560</width><height>34</height><font>GhostMono24</font><textcolor>ghost_accent</textcolor>
+					<label>$INFO[Container(700).ListItem.Duration(mins), , MIN]$INFO[Container(700).ListItem.Rating,  ·  ★ ]$INFO[Container(700).ListItem.MPAA,  ·  ]</label></control>
+				<control type="textbox"><left>0</left><top>186</top><width>560</width><height>250</height><font>GhostMono24</font><textcolor>CCE6FBFF</textcolor><label>$INFO[Container(700).ListItem.Plot]</label><autoscroll time="3000" delay="6000" repeat="6000">true</autoscroll></control>
+			</control>
+		</control>
+	</controls>
+</window>

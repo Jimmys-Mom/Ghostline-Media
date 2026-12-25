@@ -1,0 +1,10 @@
+GHOSTLINE//MEDIA is a modified version of Estuary by phil65 and Ichabod Fletchman (Team Kodi).
+
+Code (XML, Python): GNU General Public License, version 2.0 or (at your option) any later version.
+  Full text: LICENSE in the root of the GHOSTLINE repository, or <https://www.gnu.org/licenses/gpl-2.0>.
+
+Estuary artwork (media/*.xbt, themes/, extras/backgrounds/) and artwork derived from it:
+  Creative Commons Attribution-ShareAlike 4.0 <https://creativecommons.org/licenses/by-sa/4.0/>.
+
+Fonts: each font's own licence is in fonts/ (Noto, Roboto, Rajdhani, Share Tech Mono, Heebo, Mardoto).
+extras/home-images: CC0, see extras/home-images/LICENSE.

@@ -1,0 +1,451 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<defaultcontrol always="true">50</defaultcontrol>
+	<backgroundcolor>background</backgroundcolor>
+	<views>58,56,57,50,51,52,53,54,55,500,501,502</views>
+	<menucontrol>9000</menucontrol>
+	<controls>
+		<include>DefaultBackground</include>
+		<control type="group">
+			<animation effect="fade" start="100" end="0" time="200" tween="sine" condition="$EXP[infodialog_active]">Conditional</animation>
+			<include>View_50_List</include>
+			<include>View_51_Poster</include>
+			<include>View_52_IconWall</include>
+			<include>View_53_Shift</include>
+			<include>View_54_InfoWall</include>
+			<include>View_55_WideList</include>
+			<include>View_500_Wall</include>
+			<include>View_501_Banner</include>
+			<include>View_502_FanArt</include>
+			<control type="group">
+				<depth>DepthContentPanel</depth>
+				<include>OpenClose_Left</include>
+				<visible>Control.IsVisible(55)</visible>
+				<include>Visible_Left</include>
+				<include>ListThumbInfoPanel</include>
+			</control>
+			<control type="group">
+				<depth>DepthContentPanel</depth>
+				<include>OpenClose_Left</include>
+				<visible>Control.IsVisible(50) | Control.Isvisible(54) | [Control.IsVisible(501) + String.IsEqual(Skin.AspectRatio,21:9)]</visible>
+				<include>Visible_Left</include>
+				<include content="ContentPanel">
+					<param name="width" value="656" />
+				</include>
+				<control type="group">
+					<width>550</width>
+					<control type="textbox">
+						<top>120</top>
+						<left>30</left>
+						<width>550</width>
+						<aligny>center</aligny>
+						<height>110</height>
+						<font>font36_title</font>
+						<label>$INFO[ListItem.Title]</label>
+					</control>
+					<control type="textbox">
+						<left>30</left>
+						<top>240</top>
+						<width>525</width>
+						<bottom>100</bottom>
+						<visible>![ListItem.IsCollection + String.IsEmpty(ListItem.Plot)]</visible>
+						<label>$INFO[ListItem.Tagline,[I],[/I][CR][CR]]$INFO[ListItem.Plot][CR][CR]</label>
+						<autoscroll delay="10000" time="3000" repeat="10000">Skin.HasSetting(autoscroll)</autoscroll>
+					</control>
+					<control type="textbox">
+						<left>30</left>
+						<top>360</top>
+						<width>530</width>
+						<height>413</height>
+						<align>center</align>
+						<aligny>center</aligny>
+						<font>font27</font>
+						<textcolor>80FFFFFF</textcolor>
+						<label>$LOCALIZE[19055]</label>
+						<visible>String.IsEmpty(Listitem.Plot) + String.IsEmpty(Listitem.Tagline) + !ListItem.IsCollection + !ListItem.IsParentFolder</visible>
+					</control>
+					<control type="group">
+						<left>20</left>
+						<top>245</top>
+						<visible>ListItem.IsCollection + String.IsEmpty(ListItem.Plot)</visible>
+						<include content="InfoList">
+							<param name="bottom" value="108" />
+							<param name="width" value="540" />
+							<param name="sortby" value="year" />
+							<param name="sortorder" value="ascending" />
+							<param name="font" value="font13" />
+						</include>
+					</control>
+				</control>
+			</control>
+			<include content="TopBar">
+				<param name="breadcrumbs_label" value="$VAR[BreadcrumbsVideoVar]" />
+			</include>
+			<include content="BottomBar">
+				<param name="info_visible" value="true" />
+			</include>
+			<control type="group">
+				<depth>DepthBars</depth>
+				<bottom>0</bottom>
+				<height>70</height>
+				<animation effect="fade" start="0" end="100" time="300" delay="300">WindowOpen</animation>
+				<animation effect="fade" start="100" end="0" time="200">WindowClose</animation>
+				<include condition="!Skin.HasSetting(hide_mediaflags)">MediaFlags</include>
+			</control>
+			<include>CommonScrollbars</include>
+			<include>MediaMenuMouseOverlay</include>
+			<control type="group">
+				<include>MediaMenuCommon</include>
+				<control type="grouplist" id="9000">
+					<top>50</top>
+					<include>MediaMenuListCommon</include>
+					<control type="button" id="10">
+						<description>Watched Toggle</description>
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[20367]</label>
+						<label2>[B]$INFO[Container.NumItems][/B]</label2>
+						<visible>Container.Content(movies) | Container.Content(sets) | Container.Content(tvshows) | Container.content(seasons) | Container.Content(episodes) | Container.Content(MusicVideos)</visible>
+					</control>
+					<control type="label" id="203">
+						<include>MediaMenuLabelCommon</include>
+						<label>$LOCALIZE[31020]</label>
+					</control>
+					<control type="radiobutton" id="16">
+						<description>PartyMode</description>
+						<label>$LOCALIZE[589]</label>
+						<include>MediaMenuItemsCommon</include>
+						<visible>Container.Content(MusicVideos)</visible>
+					</control>
+					<control type="radiobutton" id="11">
+						<description>Unlock Shares</description>
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[20336]</label>
+						<onclick>mastermode</onclick>
+						<selected>system.ismaster</selected>
+						<visible>system.haslocks</visible>
+					</control>
+					<control type="togglebutton" id="619">
+						<description>Update library</description>
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[653]</label>
+						<onclick>UpdateLibrary(video)</onclick>
+						<visible>!Container.Content(addons)+ String.IsEmpty(Container.PluginName)</visible>
+						<altlabel>$LOCALIZE[13353]</altlabel>
+						<usealttexture>library.isscanningvideo</usealttexture>
+					</control>
+					<control type="button" id="612">
+						<description>Go to playlist</description>
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[31056]</label>
+						<onclick>ActivateWindow(videoplaylist)</onclick>
+						<visible>Integer.IsGreater(Playlist.Length(video),0)</visible>
+					</control>
+					<control type="button" id="621">
+						<description>Get more</description>
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[21452]</label>
+						<onclick>ActivateWindow(addonbrowser,addons://more/video/,return)</onclick>
+						<visible>Container.Content(addons)</visible>
+					</control>
+					<control type="button" id="622">
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[31117]</label>
+						<onclick condition="System.AddonIsEnabled(plugin.library.node.editor)">ActivateWindow(programs,plugin://plugin.library.node.editor/?ltype=video,return)</onclick>
+						<onclick condition="System.HasAddon(plugin.library.node.editor) + !System.AddonIsEnabled(plugin.library.node.editor)">EnableAddon(plugin.library.node.editor)</onclick>
+						<onclick condition="!System.HasAddon(plugin.library.node.editor)">InstallAddon(plugin.library.node.editor)</onclick>
+						<visible>Container.Content() + String.IsEmpty(Container.PluginName)</visible>
+					</control>
+					<control type="button" id="623">
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[31009]</label>
+						<onclick>InstallAddon(resource.images.studios.white)</onclick>
+						<visible>Container.Content(studios) + !System.AddonIsEnabled(resource.images.studios.white)</visible>
+					</control>
+					<control type="button" id="624">
+						<include>MediaMenuItemsCommon</include>
+						<label>$LOCALIZE[10140]</label>
+						<onclick>Addon.OpenSettings($INFO[Container.PluginName])</onclick>
+						<visible>!String.IsEmpty(Container.PluginName)</visible>
+					</control>
+					<include>MediaMenuNowPlaying</include>
+				</control>
+			</control>
+		</control>
+	
+		<!-- GHOSTLINE show / episode browser -->
+		<control type="group">
+			<visible>Control.IsVisible(56) | Control.IsVisible(57)</visible>
+			<animation effect="fade" start="0" end="100" time="260">WindowOpen</animation>
+			<animation effect="fade" start="0" end="100" time="240">Visible</animation>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF04050C">ghost/white.png</texture></control>
+			<control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime><texture background="true">$INFO[ListItem.Art(tvshow.fanart)]</texture></control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart1)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),10) + Integer.IsLess(System.Time(ss),20) + !String.IsEmpty(ListItem.Art(tvshow.fanart1))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart2)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),20) + Integer.IsLess(System.Time(ss),30) + !String.IsEmpty(ListItem.Art(tvshow.fanart2))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart3)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),30) + Integer.IsLess(System.Time(ss),40) + !String.IsEmpty(ListItem.Art(tvshow.fanart3))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart4)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),40) + Integer.IsLess(System.Time(ss),50) + !String.IsEmpty(ListItem.Art(tvshow.fanart4))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(tvshow.fanart5)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),50) + Integer.IsLess(System.Time(ss),60) + !String.IsEmpty(ListItem.Art(tvshow.fanart5))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="99000000">ghost/white.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_left.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_left.png</texture></control>
+			<control type="image"><left>110</left><top>86</top><width>560</width><height>170</height><aspectratio align="left" aligny="bottom">keep</aspectratio><texture background="true">$INFO[ListItem.Art(tvshow.clearlogo)]</texture></control>
+			<control type="label"><left>110</left><top>176</top><width>900</width><height>80</height><font>font45_title</font><textcolor>FFE6FBFF</textcolor>
+				<label>$INFO[ListItem.TVShowTitle]</label><visible>String.IsEmpty(ListItem.Art(tvshow.clearlogo))</visible></control>
+			<control type="label"><left>110</left><top>266</top><width>1200</width><height>40</height><font>font13</font><textcolor>ghost_hot</textcolor>
+				<label>$VAR[GhostBrowseSub]</label></control>
+			<control type="image"><left>110</left><top>314</top><width>1700</width><height>2</height><texture colordiffuse="3300ECFF">ghost/white.png</texture></control>
+			<control type="multiimage"><left>110</left><top>311</top><width>1700</width><height>8</height><imagepath>special://skin/media/ghost/sweep/</imagepath><timeperimage>20</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>false</randomize></control>
+			<!-- right side: focused item details -->
+			<control type="group">
+				<left>1250</left><top>340</top>
+				<visible>Container.Content(episodes)</visible>
+				<control type="label"><width>570</width><height>40</height><font>font13</font><textcolor>FFE6FBFF</textcolor><label>$INFO[ListItem.Title]</label></control>
+				<control type="label"><top>42</top><width>570</width><height>30</height><font>Mono26</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Duration(mins),, MIN   ]$INFO[ListItem.Rating,, /10   ]$INFO[ListItem.Premiered]</label></control>
+				<control type="textbox"><top>86</top><width>570</width><height>330</height><font>font12</font><textcolor>DDE6FBFF</textcolor><label>$INFO[ListItem.Plot]</label></control>
+				<control type="label"><top>430</top><width>570</width><height>30</height><font>font10</font><textcolor>ghost_hot</textcolor><label>$INFO[ListItem.PercentPlayed,RESUME  ·  ,% WATCHED]</label><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+				<control type="label"><top>470</top><width>570</width><height>30</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>OK  PLAY   ·   MENU  INFO   ·   BACK  SEASONS</label></control>
+			</control>
+			    <control type="group"><visible>Container(56).OnNext | Container(56).OnPrevious | Container(57).OnNext | Container(57).OnPrevious</visible>
+      <animation effect="fade" start="0" end="100" time="50">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="520" tween="quadratic" easing="out">Hidden</animation>
+      <control type="image"><left>110</left><top>313</top><width>1700</width><height>4</height><texture colordiffuse="FF9FF8FF">ghost/white.png</texture></control>
+      <control type="image"><left>110</left><top>300</top><width>1700</width><height>30</height><texture colordiffuse="8800ECFF">ghost/fluid.png</texture>
+        <animation effect="zoom" start="100,60" end="100,140" center="960,314" time="520" tween="quadratic" easing="out">Hidden</animation></control>
+    </control>
+			<!-- episodes: vertical list -->
+			<control type="list" id="56">
+				<left>110</left><top>340</top><width>1100</width><height>740</height>
+				<onleft>Control.Move(56,-1)</onleft><onright>Control.Move(56,1)</onright>
+				<viewtype label="GHOSTLINE">list</viewtype>
+				<scrolltime tween="cubic" easing="out">220</scrolltime>
+				<visible>Container.Content(episodes)</visible>
+				<onclick>PlayMedia($ESCINFO[ListItem.FileNameAndPath],resume)</onclick>
+				<itemlayout height="196" width="1100">
+					<control type="group"><animation effect="fade" start="100" end="62" time="0" condition="true">Conditional</animation>
+					<control type="image"><left>0</left><top>8</top><width>300</width><height>169</height><aspectratio>scale</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(thumb)]</texture></control>
+					<control type="progress"><left>0</left><top>171</top><width>300</width><height>6</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+					<control type="label"><left>330</left><top>18</top><width>760</width><height>40</height><font>font13</font><textcolor>FFE6FBFF</textcolor><label>[COLOR ghost_hot]$INFO[ListItem.Episode,,][/COLOR]   $INFO[ListItem.Title]</label></control>
+					<control type="label"><left>330</left><top>60</top><width>760</width><height>30</height><font>Mono26</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Duration(mins),, MIN]$VAR[GhostWatchedMark]</label></control>
+					<control type="textbox"><left>330</left><top>98</top><width>760</width><height>72</height><font>font10</font><textcolor>AAE6FBFF</textcolor><label>$INFO[ListItem.Plot]</label></control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="196" width="1100">
+					<control type="image"><left>-14</left><top>0</top><width>1114</width><height>186</height><texture border="31" colordiffuse="2200ECFF">ghost/pill_fill.png</texture><visible>Control.HasFocus(56)</visible></control>
+					<control type="image"><left>-4</left><top>4</top><width>308</width><height>177</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture><visible>Control.HasFocus(56)</visible></control>
+					<control type="image"><left>0</left><top>8</top><width>300</width><height>169</height><aspectratio>scale</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(thumb)]</texture></control>
+					<control type="progress"><left>0</left><top>171</top><width>300</width><height>6</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+					<control type="label"><left>330</left><top>18</top><width>760</width><height>40</height><font>font13</font><textcolor>ghost_accent</textcolor><label>[COLOR ghost_hot]$INFO[ListItem.Episode,,][/COLOR]   $INFO[ListItem.Title]</label></control>
+					<control type="label"><left>330</left><top>60</top><width>760</width><height>30</height><font>Mono26</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Duration(mins),, MIN]$VAR[GhostWatchedMark]</label></control>
+					<control type="textbox"><left>330</left><top>98</top><width>760</width><height>72</height><font>font10</font><textcolor>DDE6FBFF</textcolor><label>$INFO[ListItem.Plot]</label></control>
+				</focusedlayout>
+			</control>
+			<control type="wraplist" id="57">
+				<left>110</left><top>520</top><width>1810</width><height>480</height>
+				<orientation>horizontal</orientation><focusposition>0</focusposition>
+				<onup>9097</onup><ondown>noop</ondown>
+				<viewtype label="GHOSTLINE">list</viewtype>
+				<scrolltime tween="sine" easing="out">360</scrolltime>
+				<hitrect x="-4000" y="-4000" w="1" h="1" />
+				<visible>Container.Content(seasons)</visible>
+				<!-- seasons: big poster cards -->
+				<itemlayout height="460" width="300">
+					<control type="group"><animation effect="fade" start="100" end="62" time="0" condition="true">Conditional</animation>
+					<control type="image"><left>0</left><top>0</top><width>270</width><height>405</height><aspectratio>scale</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="label"><left>0</left><top>412</top><width>270</width><height>30</height><font>font12</font><textcolor>FFE6FBFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="460" width="300">
+					<control type="image"><left>-5</left><top>-5</top><width>280</width><height>415</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture><visible>Control.HasFocus(57)</visible></control>
+					<control type="image"><left>0</left><top>0</top><width>270</width><height>405</height><aspectratio>scale</aspectratio><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="label"><left>0</left><top>412</top><width>270</width><height>30</height><font>font12</font><textcolor>ghost_accent</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><left>0</left><top>440</top><width>270</width><height>26</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Property(WatchedEpisodes),, / ]$INFO[ListItem.Property(TotalEpisodes),, WATCHED]</label></control>
+				</focusedlayout>
+			</control>
+			<control type="textbox"><left>110</left><top>336</top><width>1100</width><height>104</height><font>font12</font><textcolor>DDE6FBFF</textcolor><label>$INFO[Container.ShowPlot]</label><visible>Container.Content(seasons)</visible></control>
+			<!-- ALL EPISODES pill (replaces Kodi's "* All seasons" camera card) -->
+			<control type="button" id="9097">
+				<left>110</left><top>452</top><width min="230" max="420">auto</width><height>50</height><textoffsetx>28</textoffsetx>
+				<font>font12</font><align>center</align><aligny>center</aligny>
+				<textcolor>FFE6FBFF</textcolor><focusedcolor>FF05080D</focusedcolor>
+				<texturefocus border="25" colordiffuse="ghost_accent">ghost/pill_fill.png</texturefocus>
+				<texturenofocus border="25" colordiffuse="88E6FBFF">ghost/pill_line.png</texturenofocus>
+				<label>[COLOR ghost_hot]//[/COLOR]  ALL EPISODES</label>
+				<onclick>Container.Update($INFO[Container.FolderPath]-1/)</onclick>
+				<ondown>57</ondown><onup>noop</onup><onleft>noop</onleft><onright>noop</onright>
+				<visible>Container.Content(seasons)</visible>
+				<animation effect="zoom" start="100" end="106" center="auto" time="180" tween="cubic" easing="out">Focus</animation>
+				<animation effect="zoom" start="106" end="100" center="auto" time="160" tween="cubic" easing="out">Unfocus</animation>
+			</control>
+		</control>
+
+		<!-- GHOSTLINE library browser (movies / tv shows) -->
+		<control type="group">
+			<visible>Control.IsVisible(58)</visible>
+			<animation effect="fade" start="0" end="100" time="260">WindowOpen</animation>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="FF04050C">ghost/white.png</texture></control>
+			<control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime><texture background="true">$INFO[ListItem.Art(fanart)]</texture></control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart1)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),10) + Integer.IsLess(System.Time(ss),20) + !String.IsEmpty(ListItem.Art(fanart1))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart2)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),20) + Integer.IsLess(System.Time(ss),30) + !String.IsEmpty(ListItem.Art(fanart2))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart3)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),30) + Integer.IsLess(System.Time(ss),40) + !String.IsEmpty(ListItem.Art(fanart3))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart4)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),40) + Integer.IsLess(System.Time(ss),50) + !String.IsEmpty(ListItem.Art(fanart4))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+      <control type="image"><left>-40</left><top>-24</top><width>2000</width><height>1128</height><aspectratio>scale</aspectratio><fadetime>500</fadetime>
+        <texture background="true">$INFO[ListItem.Art(fanart5)]</texture><visible>Integer.IsGreaterOrEqual(System.Time(ss),50) + Integer.IsLess(System.Time(ss),60) + !String.IsEmpty(ListItem.Art(fanart5))</visible>
+        <animation effect="fade" start="0" end="100" time="1400">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="1400">Hidden</animation>
+        <animation effect="zoom" start="100" end="106" center="960,540" time="11000" tween="linear">Visible</animation>
+      </control>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture colordiffuse="66000000">ghost/white.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_left.png</texture></control>
+			<control type="image"><left>0</left><top>0</top><width>1920</width><height>1080</height><texture>ghost/grad_bottom.png</texture></control>
+			<control type="label"><left>110</left><top>48</top><width>900</width><height>30</height><font>font10</font><textcolor>ghost_hot</textcolor>
+				<label>$VAR[GhostLibTag]</label></control>
+			<control type="group">
+				<animation effect="fade" start="100" end="0" time="120" condition="Container(58).Scrolling">Conditional</animation>
+				<control type="image"><left>110</left><top>86</top><width>620</width><height>190</height><aspectratio align="left" aligny="bottom">keep</aspectratio><fadetime>250</fadetime><texture background="true">$INFO[ListItem.Art(clearlogo)]</texture></control>
+				<control type="label"><left>110</left><top>186</top><width>1100</width><height>90</height><font>font45_title</font><textcolor>FFE6FBFF</textcolor>
+					<label>$INFO[ListItem.Title]</label><visible>String.IsEmpty(ListItem.Art(clearlogo))</visible></control>
+				<control type="label"><left>110</left><top>290</top><width>1300</width><height>36</height><font>Mono26</font><textcolor>99E6FBFF</textcolor>
+					<label>$INFO[ListItem.Year,,   ]$INFO[ListItem.Duration(mins),, MIN   ]$INFO[ListItem.Rating,, /10   ]$INFO[ListItem.Mpaa,,   ]$INFO[ListItem.Property(TotalSeasons),, SEASONS   ]$INFO[ListItem.Genre]</label></control>
+				<control type="textbox"><left>110</left><top>336</top><width>1000</width><height>110</height><font>font12</font><textcolor>DDE6FBFF</textcolor><label>$INFO[ListItem.Plot]</label></control>
+				<control type="label"><left>110</left><top>452</top><width>800</width><height>30</height><font>font10</font><textcolor>ghost_hot</textcolor><label>$INFO[ListItem.PercentPlayed,RESUME  ·  ,% WATCHED]</label><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+			</control>
+			<control type="image"><left>110</left><top>492</top><width>1700</width><height>2</height><texture colordiffuse="3300ECFF">ghost/white.png</texture></control>
+			<control type="multiimage"><left>110</left><top>489</top><width>1700</width><height>8</height><imagepath>special://skin/media/ghost/sweep/</imagepath><timeperimage>20</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>false</randomize></control>    <control type="group"><visible>Container(58).OnNext | Container(58).OnPrevious</visible>
+      <animation effect="fade" start="0" end="100" time="50">Visible</animation>
+      <animation effect="fade" start="100" end="0" time="520" tween="quadratic" easing="out">Hidden</animation>
+      <control type="image"><left>110</left><top>491</top><width>1700</width><height>4</height><texture colordiffuse="FF9FF8FF">ghost/white.png</texture></control>
+      <control type="image"><left>110</left><top>478</top><width>1700</width><height>30</height><texture colordiffuse="8800ECFF">ghost/fluid.png</texture>
+        <animation effect="zoom" start="100,60" end="100,140" center="960,492" time="520" tween="quadratic" easing="out">Hidden</animation></control>
+    </control>
+			<control type="wraplist" id="58">
+				<left>110</left><top>526</top><width>1810</width><height>520</height>
+				<orientation>horizontal</orientation><focusposition>0</focusposition>
+				<onup>noop</onup><ondown>noop</ondown>
+				<viewtype label="GHOSTLINE">wrap</viewtype>
+				<scrolltime tween="sine" easing="out">360</scrolltime>
+				<hitrect x="-4000" y="-4000" w="1" h="1" />
+				<preloaditems>4</preloaditems>
+				<visible>Container.Content(movies) | Container.Content(tvshows)</visible>
+				<itemlayout height="500" width="300">
+					<control type="group"><animation effect="fade" start="100" end="65" time="0" condition="true">Conditional</animation>
+					<control type="image"><left>0</left><top>0</top><width>270</width><height>405</height><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="progress"><left>0</left><top>400</top><width>270</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+					<control type="label"><left>0</left><top>414</top><width>270</width><height>30</height><font>font12</font><textcolor>FFE6FBFF</textcolor><label>$INFO[ListItem.Label]</label></control>
+					</control>
+				</itemlayout>
+				<focusedlayout height="500" width="300">
+					<control type="group">
+					<animation effect="zoom" start="100" end="106" center="135,202" time="220" tween="cubic" easing="out">Focus</animation>
+					<control type="image"><left>-5</left><top>-5</top><width>280</width><height>415</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture><visible>Control.HasFocus(58)</visible></control>
+					<control type="image"><left>0</left><top>0</top><width>270</width><height>405</height><aspectratio>scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+					<control type="progress"><left>0</left><top>400</top><width>270</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+					</control>
+					<control type="label"><left>0</left><top>420</top><width>270</width><height>30</height><font>font12</font><textcolor>ghost_accent</textcolor><label>$INFO[ListItem.Label]</label></control>
+					<control type="label"><left>0</left><top>448</top><width>270</width><height>26</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>$INFO[ListItem.Year]$INFO[ListItem.Property(TotalEpisodes),  ·  , EPISODES]</label></control>
+				</focusedlayout>
+			</control>
+		</control>
+
+		<!-- PC card click targets for 58: hover = red outline, click = open, wheel = glide -->
+		<control type="button" id="9420"><left>105</left><top>521</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>SetFocus(58)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,0)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9421"><left>405</left><top>521</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(58,1)</onclick><onclick>SetFocus(58)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,1)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9422"><left>705</left><top>521</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(58,2)</onclick><onclick>SetFocus(58)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,2)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9423"><left>1005</left><top>521</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(58,3)</onclick><onclick>SetFocus(58)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,3)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9424"><left>1305</left><top>521</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(58,4)</onclick><onclick>SetFocus(58)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,4)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9425"><left>1605</left><top>521</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(58,5)</onclick><onclick>SetFocus(58)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,5)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+
+		<!-- PC card click targets for 57: hover = red outline, click = open, wheel = glide -->
+		<control type="button" id="9440"><left>105</left><top>515</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>SetFocus(57)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,0)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9441"><left>405</left><top>515</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(57,1)</onclick><onclick>SetFocus(57)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,1)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9442"><left>705</left><top>515</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(57,2)</onclick><onclick>SetFocus(57)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,2)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9443"><left>1005</left><top>515</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(57,3)</onclick><onclick>SetFocus(57)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,3)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9444"><left>1305</left><top>515</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(57,4)</onclick><onclick>SetFocus(57)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,4)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9445"><left>1605</left><top>515</top><width>280</width><height>415</height><label></label><font></font><texturefocus border="6" colordiffuse="ghost_hot">ghost/frame.png</texturefocus><texturenofocus></texturenofocus><onclick>Control.Move(57,5)</onclick><onclick>SetFocus(57)</onclick><onclick>Action(Select)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,5)</visible><animation effect="fade" start="0" end="100" time="120">Focus</animation></control>
+		<control type="button" id="9460"><left>62</left><top>708</top><width>40</width><height>40</height><label></label><font></font><texturefocus>ghost/nav/chev_l_f.png</texturefocus><texturenofocus>ghost/nav/chev_l_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/ghost_glide.py,58,-1,9460)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,1)</visible><animation effect="fade" start="0" end="100" time="180">Visible</animation><animation effect="zoom" start="100" end="125" center="auto" time="140" tween="cubic" easing="out">Focus</animation></control>
+		<control type="button" id="9461"><left>1876</left><top>708</top><width>40</width><height>40</height><label></label><font></font><texturefocus>ghost/nav/chev_r_f.png</texturefocus><texturenofocus>ghost/nav/chev_r_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/ghost_glide.py,58,1,9461)</onclick><onleft>Control.Move(58,-1)</onleft><onright>Control.Move(58,1)</onright><onup>SetFocus(58)</onup><ondown>SetFocus(58)</ondown><visible>!System.Platform.Android + Control.IsVisible(58) + Integer.IsGreater(Container(58).NumItems,1)</visible><animation effect="fade" start="0" end="100" time="180">Visible</animation><animation effect="zoom" start="100" end="125" center="auto" time="140" tween="cubic" easing="out">Focus</animation></control>
+		<control type="button" id="9462"><left>62</left><top>702</top><width>40</width><height>40</height><label></label><font></font><texturefocus>ghost/nav/chev_l_f.png</texturefocus><texturenofocus>ghost/nav/chev_l_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/ghost_glide.py,57,-1,9462)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,1)</visible><animation effect="fade" start="0" end="100" time="180">Visible</animation><animation effect="zoom" start="100" end="125" center="auto" time="140" tween="cubic" easing="out">Focus</animation></control>
+		<control type="button" id="9463"><left>1876</left><top>702</top><width>40</width><height>40</height><label></label><font></font><texturefocus>ghost/nav/chev_r_f.png</texturefocus><texturenofocus>ghost/nav/chev_r_nf.png</texturenofocus><onclick>RunScript(special://skin/scripts/ghost_glide.py,57,1,9463)</onclick><onleft>Control.Move(57,-1)</onleft><onright>Control.Move(57,1)</onright><onup>SetFocus(57)</onup><ondown>SetFocus(57)</ondown><visible>!System.Platform.Android + Control.IsVisible(57) + Integer.IsGreater(Container(57).NumItems,1)</visible><animation effect="fade" start="0" end="100" time="180">Visible</animation><animation effect="zoom" start="100" end="125" center="auto" time="140" tween="cubic" easing="out">Focus</animation></control>
+
+		<!-- GHOSTLINE desktop back button: mouse users get a visible way out (TV keeps the remote BACK key) -->
+    <control type="button" id="9098">
+      <left>26</left><top>30</top><width>64</width><height>64</height><label></label><font></font>
+      <onclick>Action(Back)</onclick><ondown condition="Control.IsVisible(58)">SetFocus(58)</ondown><onright condition="Control.IsVisible(58)">SetFocus(58)</onright><ondown condition="Control.IsVisible(56)">SetFocus(56)</ondown><onright condition="Control.IsVisible(56)">SetFocus(56)</onright><ondown condition="Control.IsVisible(57)">SetFocus(57)</ondown><onright condition="Control.IsVisible(57)">SetFocus(57)</onright>
+      <texturefocus>ghost/btn2/back_f.png</texturefocus><texturenofocus>ghost/btn2/back_nf.png</texturenofocus>
+      <visible>[Control.IsVisible(56) | Control.IsVisible(57) | Control.IsVisible(58)] + !System.Platform.Android</visible>
+      <animation effect="zoom" start="100" end="110" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
+      <animation effect="zoom" start="110" end="100" center="auto" time="140" tween="cubic" easing="out">Unfocus</animation>
+    </control>
+    <control type="button" id="9096">
+      <left>26</left><top>104</top><width>64</width><height>64</height><label></label><font></font>
+      <onclick>ActivateWindow(home)</onclick><onup>9098</onup><ondown condition="Control.IsVisible(58)">SetFocus(58)</ondown><onright condition="Control.IsVisible(58)">SetFocus(58)</onright><ondown condition="Control.IsVisible(56)">SetFocus(56)</ondown><onright condition="Control.IsVisible(56)">SetFocus(56)</onright><ondown condition="Control.IsVisible(57)">SetFocus(57)</ondown><onright condition="Control.IsVisible(57)">SetFocus(57)</onright>
+      <texturefocus>ghost/btn2/home_f.png</texturefocus><texturenofocus>ghost/btn2/home_nf.png</texturenofocus>
+      <visible>!System.Platform.Android + [Container.Content(seasons) | Container.Content(episodes)] + [Control.IsVisible(56) | Control.IsVisible(57)]</visible>
+      <animation effect="fade" start="0" end="100" time="200">Visible</animation>
+      <animation effect="zoom" start="100" end="110" center="auto" time="160" tween="cubic" easing="out">Focus</animation>
+      <animation effect="zoom" start="110" end="100" center="auto" time="140" tween="cubic" easing="out">Unfocus</animation>
+    </control>
+    <!-- cyberpsychosis glitch + defragmentation (~1.5 s) -->
+    <control type="group"><visible>[[[String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),7) | Integer.IsEqual(System.Time(ss),8)]] | [[String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),26) | Integer.IsEqual(System.Time(ss),27)]] | [[String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),44) | Integer.IsEqual(System.Time(ss),45)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),3) | Integer.IsEqual(System.Time(ss),4)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),18) | Integer.IsEqual(System.Time(ss),19)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),41) | Integer.IsEqual(System.Time(ss),42)]] | [![String.EndsWith(System.Time(mm),0) | String.EndsWith(System.Time(mm),2) | String.EndsWith(System.Time(mm),4) | String.EndsWith(System.Time(mm),6) | String.EndsWith(System.Time(mm),8)] + [Integer.IsEqual(System.Time(ss),53) | Integer.IsEqual(System.Time(ss),54)]]] + !Player.HasVideo</visible>
+      <animation effect="fade" start="100" end="0" time="180" delay="1350">Visible</animation><animation effect="fade" start="100" end="0" time="0">Hidden</animation>
+      <control type="multiimage"><left>0</left><top>0</top><width>1920</width><height>1080</height>
+        <imagepath>special://skin/media/ghost/glitch/</imagepath><timeperimage>70</timeperimage><fadetime>0</fadetime><loop>yes</loop><randomize>true</randomize>
+        <animation effect="slide" start="-24,0" end="18,0" time="90" tween="bounce" condition="true" loop="true" reversible="false">Conditional</animation>
+        <animation effect="fade" start="100" end="0" time="200" delay="560">Visible</animation></control>
+      <control type="label"><left>0</left><top>500</top><width>1920</width><height>60</height><align>center</align><font>Mono26</font><textcolor>ghost_hot</textcolor>
+        <label>// NEURAL DESYNC  ::  CYBERPSYCHOSIS WARNING</label>
+        <animation effect="slide" start="-30,0" end="30,0" time="60" condition="true" loop="true" reversible="false">Conditional</animation>
+        <animation effect="fade" start="0" end="100" time="40" delay="100">Visible</animation>
+        <animation effect="fade" start="100" end="0" time="120" delay="600">Visible</animation></control>
+      <control type="multiimage"><left>0</left><top>0</top><width>1920</width><height>1080</height>
+        <imagepath>special://skin/media/ghost/defrag/</imagepath><timeperimage>70</timeperimage><fadetime>0</fadetime><loop>no</loop><randomize>false</randomize></control>
+      <control type="label"><left>0</left><top>500</top><width>1920</width><height>60</height><align>center</align><font>Mono26</font><textcolor>ghost_accent</textcolor>
+        <label>// DEFRAGMENTING NEURAL CACHE  ::  SECTORS REALIGNED</label>
+        <animation effect="fade" start="0" end="0" time="600">Visible</animation>
+        <animation effect="fade" start="0" end="100" time="150" delay="600">Visible</animation></control>
+    </control>
+	</controls>
+</window>

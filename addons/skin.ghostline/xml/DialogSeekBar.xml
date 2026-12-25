@@ -1,0 +1,852 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<window>
+	<visible>Window.IsActive(fullscreenvideo) | Window.IsActive(visualisation)</visible>
+	<visible>![Window.IsActive(sliderdialog) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | Window.IsActive(pvrguideinfo) | Window.IsActive(1110)]</visible>
+	<visible>!String.IsEmpty(Window(Home).Property(ghost.seek.active)) | Player.Seeking | Player.HasPerformedSeek(3) | [Player.Paused + !Player.Caching] | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(videoosd) | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | !String.IsEmpty(Player.SeekNumeric) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
+	<include>Animation_BottomSlide</include>
+	<depth>DepthOSD</depth>
+	<zorder>0</zorder>
+	<controls>
+		<include>PVRChannelNumberInput</include>
+		<control type="group">
+			<animation effect="fade" start="0" end="100" time="120">Visible</animation><animation effect="fade" start="100" end="0" time="180">Hidden</animation>
+			<visible>!String.IsEmpty(Window(Home).Property(ghost.seek.active)) | Window.IsActive(videoosd) | Player.Seeking | Player.HasPerformedSeek(1) | !String.IsEmpty(Player.SeekNumeric) | Player.Forwarding | Player.Rewinding | Player.ShowInfo | Window.IsActive(fullscreeninfo) | Player.ShowTime | Window.IsActive(musicosd) | Window.IsActive(playerprocessinfo) | Window.IsActive(pvrosdchannels) | Window.IsActive(pvrchannelguide) | !String.IsEmpty(PVR.ChannelNumberInput)</visible>
+			<visible>!Player.HasGame</visible>
+			<bottom>0</bottom>
+			<height>190</height>
+			<control type="image">
+				<left>-40</left>
+				<width>120%</width>
+				<height>200</height>
+				<texture flipy="true">frame/osdfade.png</texture>
+			</control>
+			<control type="group">
+				<visible>!Window.IsVisible(videoosd) + !Window.IsVisible(musicosd)</visible>
+				<animation effect="fade" time="200">VisibleChange</animation>
+				<control type="grouplist">
+					<visible>[PVR.IsRecordingPlayingChannel + !Player.ChannelPreviewActive] | PVR.IsPlayingActiveRecording</visible>
+					<left>20</left>
+					<centertop>125</centertop>
+					<height>60</height>
+					<align>left</align>
+					<orientation>horizontal</orientation>
+					<itemgap>-5</itemgap>
+					<control type="image">
+						<top>100</top>
+						<left>20</left>
+						<width>60</width>
+						<height>60</height>
+						<aligny>center</aligny>
+						<texture>osd/fullscreen/buttons/record.png</texture>
+					</control>
+					<control type="label">
+						<top>110</top>
+						<left>90</left>
+						<width>400</width>
+						<height>60</height>
+						<aligny>center</aligny>
+						<font>font25_title</font>
+						<label>[COLOR red][B]$LOCALIZE[19158][/B][/COLOR]</label>
+					</control>
+				</control>
+				<control type="grouplist">
+					<right>20</right>
+					<centertop>125</centertop>
+					<width>800</width>
+					<height>50</height>
+					<align>right</align>
+					<include>Animation_BottomSlide</include>
+					<orientation>horizontal</orientation>
+					<itemgap>5</itemgap>
+					<visible>[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + !Player.ChannelPreviewActive + Window.IsActive(fullscreenvideo)</visible>
+					<animation effect="fade" start="0" end="100" time="200" delay="1000">Visible</animation>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[VideoPlayer.VideoCodec,flags/videocodec/,.png]" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.VideoCodec)" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[VideoPlayer.VideoResolution,flags/videoresolution/,.png]" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.VideoResolution)" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[VideoPlayer.HdrType,flags/videohdr/,.png]" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.HdrType)" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[VideoPlayer.VideoAspect,flags/aspectratio/,.png]" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.VideoAspect)" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[VideoPlayer.AudioCodec,flags/audiocodec/,.png]" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioCodec)" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[VideoPlayer.AudioChannels,flags/audiochannel/,.png]" />
+						<param name="visible" value="!String.IsEmpty(VideoPlayer.AudioChannels)" />
+					</include>
+				</control>
+				<control type="grouplist">
+					<right>20</right>
+					<centertop>125</centertop>
+					<width>800</width>
+					<height>50</height>
+					<align>right</align>
+					<include>Animation_BottomSlide</include>
+					<orientation>horizontal</orientation>
+					<itemgap>10</itemgap>
+					<visible>Player.ShowInfo + !Player.ChannelPreviewActive + Window.IsActive(visualisation)</visible>
+					<animation effect="fade" start="0" end="100" time="200" delay="1000">Visible</animation>
+					<include content="MediaFlag">
+						<param name="texture" value="flags/rds/rds.png" />
+						<param name="visible" value="RDS.HasRDS" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[MusicPlayer.Codec,flags/audiocodec/,.png]" />
+						<param name="visible" value="!String.IsEmpty(MusicPlayer.Codec)" />
+					</include>
+					<include content="MediaFlag">
+						<param name="texture" value="$INFO[MusicPlayer.Channels,flags/audiochannel/,.png]" />
+						<param name="visible" value="!String.IsEmpty(MusicPlayer.Channels)" />
+					</include>
+					<control type="group">
+						<visible>!String.IsEmpty(MusicPlayer.SampleRate)</visible>
+						<width>115</width>
+						<control type="label">
+							<width>115</width>
+							<height>60</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[MusicPlayer.SampleRate, ,kHz]</label>
+							<font>font_flag</font>
+						</control>
+						<include content="MediaFlag">
+							<param name="texture" value="flags/flag.png" />
+						</include>
+					</control>
+					<control type="group">
+						<visible>!String.IsEmpty(MusicPlayer.BitRate)</visible>
+						<width>115</width>
+						<control type="label">
+							<width>115</width>
+							<height>60</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[MusicPlayer.BitRate, ,kbps ]</label>
+							<font>font_flag</font>
+						</control>
+						<include content="MediaFlag">
+							<param name="texture" value="flags/flag.png" />
+						</include>
+					</control>
+					<control type="group">
+						<visible>!String.IsEmpty(MusicPlayer.BitsPerSample)</visible>
+						<width>115</width>
+						<control type="label">
+							<width>115</width>
+							<height>60</height>
+							<align>center</align>
+							<aligny>center</aligny>
+							<label>$INFO[MusicPlayer.BitsPerSample, ,bit]</label>
+							<font>font_flag</font>
+						</control>
+						<include content="MediaFlag">
+							<param name="texture" value="flags/flag.png" />
+						</include>
+					</control>
+				</control>
+			</control>
+			<!-- GHOSTLINE time readout: elapsed on the left, remaining / total on the right, just above the bar -->
+			<control type="label"><left>54</left><top>34</top><width>400</width><height>34</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+				<label>$INFO[Player.Time]</label><visible>!VideoPlayer.Content(LiveTV)</visible></control>
+			<control type="label"><right>54</right><top>34</top><width>500</width><height>34</height><align>right</align><font>Mono26</font><textcolor>9900ECFF</textcolor>
+				<label>$INFO[Player.TimeRemaining,-,  [COLOR 66E6FBFF]/[/COLOR]  ]$INFO[Player.Duration]</label><visible>!VideoPlayer.Content(LiveTV)</visible></control>
+			<control type="label"><centerleft>50%</centerleft><top>34</top><width>300</width><height>34</height><align>center</align><font>Mono26</font><textcolor>ghost_hot</textcolor>
+				<label>// PAUSED</label><visible>Player.Paused + ![Player.Seeking | Player.HasPerformedSeek(1) | !String.IsEmpty(Player.SeekNumeric)] + String.IsEmpty(Window(Home).Property(ghost.tap.hold))</visible>
+				<animation effect="fade" start="100" end="30" time="800" condition="true" pulse="true">Conditional</animation></control>
+			<control type="label" id="40000"><left>-2000</left><top>0</top><width>10</width><height>10</height><label>$VAR[SeekLabel]</label></control>
+			<!-- GHOSTLINE TIME-SHIFT HUD: how far you're jumping and where you'll land -->
+			<control type="group">
+				<centerleft>50%</centerleft><top>-74</top><width>460</width><height>96</height>
+				<visible>[!String.IsEmpty(Window(Home).Property(ghost.seek.active)) | Player.Seeking | Player.HasPerformedSeek(1) | !String.IsEmpty(Player.SeekNumeric)] + String.IsEmpty(Window(Home).Property(ghost.tap.hold))</visible>
+				<animation type="Visible"><effect type="fade" start="0" end="100" time="120"/><effect type="slide" start="0,18" end="0,0" time="220" tween="cubic" easing="out"/><effect type="zoom" center="230,48" start="100,40" end="100,100" time="160" tween="cubic" easing="out"/></animation>
+				<animation type="Hidden"><effect type="fade" start="100" end="0" time="160"/><effect type="slide" start="0,0" end="0,8" time="160"/></animation>
+				<control type="image"><left>0</left><top>0</top><width>460</width><height>96</height><texture colordiffuse="E605090F">special://skin/media/ghost/food/nr/nr_btn.png</texture></control>
+				<control type="image"><left>0</left><top>0</top><width>460</width><height>96</height><texture colordiffuse="CC00ECFF">special://skin/media/ghost/food/nr/nr_btn_line.png</texture><visible>[String.IsEmpty(Window(Home).Property(ghost.seek.active)) + !String.StartsWith(Player.SeekOffset,-)] | [!String.IsEmpty(Window(Home).Property(ghost.seek.active)) + !String.IsEmpty(Window(Home).Property(ghost.seek.neg))]</visible></control>
+				<control type="image"><left>0</left><top>0</top><width>460</width><height>96</height><texture colordiffuse="CCFF2A6D">special://skin/media/ghost/food/nr/nr_btn_line.png</texture><visible>[String.IsEmpty(Window(Home).Property(ghost.seek.active)) + String.StartsWith(Player.SeekOffset,-)] | [!String.IsEmpty(Window(Home).Property(ghost.seek.active)) + !String.IsEmpty(Window(Home).Property(ghost.seek.neg))]</visible></control>
+				<control type="label"><left>22</left><top>5</top><width>200</width><height>22</height><font>font10</font><textcolor>8800ECFF</textcolor><label>TIME SHIFT</label></control>
+				<control type="label"><left>22</left><top>5</top><width>416</width><height>22</height><align>right</align><font>font10</font><textcolor>8800ECFF</textcolor><label>$INFO[Player.SeekStepSize]</label><visible>String.IsEmpty(Window(Home).Property(ghost.seek.active))</visible></control>
+				<!-- offset, big -->
+				<control type="label"><left>0</left><top>26</top><width>460</width><height>48</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>ghost_accent</textcolor>
+					<label>$INFO[Player.SeekOffset]</label><visible>String.IsEmpty(Window(Home).Property(ghost.seek.active)) + !String.StartsWith(Player.SeekOffset,-) + !String.IsEmpty(Player.SeekOffset)</visible>
+					<animation type="Visible"><effect type="slide" start="-8,0" end="0,0" time="50"/><effect type="slide" start="6,0" end="0,0" time="50" delay="60"/></animation></control>
+				<control type="label"><left>0</left><top>26</top><width>460</width><height>48</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>ghost_hot</textcolor>
+					<label>$INFO[Player.SeekOffset]</label><visible>String.IsEmpty(Window(Home).Property(ghost.seek.active)) + String.StartsWith(Player.SeekOffset,-)</visible>
+					<animation type="Visible"><effect type="slide" start="8,0" end="0,0" time="50"/><effect type="slide" start="-6,0" end="0,0" time="50" delay="60"/></animation></control>
+				<control type="label"><left>0</left><top>26</top><width>460</width><height>48</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>ghost_accent</textcolor>
+					<label>$INFO[Player.SeekNumeric(hh:mm:ss)]</label><visible>!String.IsEmpty(Player.SeekNumeric)</visible></control>
+				<control type="label"><left>0</left><top>26</top><width>460</width><height>48</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>ghost_accent</textcolor>
+					<label>$INFO[Player.Time]</label><visible>String.IsEmpty(Window(Home).Property(ghost.seek.active)) + String.IsEmpty(Player.SeekOffset) + String.IsEmpty(Player.SeekNumeric)</visible></control>
+				<!-- landing point -->
+				<control type="label"><left>0</left><top>70</top><width>460</width><height>24</height><align>center</align><font>font12</font><textcolor>CCE6FBFF</textcolor>
+					<label>LANDING  $INFO[Player.SeekTime]  [COLOR 66E6FBFF]/[/COLOR]  $INFO[Player.Duration]</label><visible>String.IsEmpty(Window(Home).Property(ghost.seek.active))</visible></control>
+				<!-- GHOSTLINE remote scrub (ghost_seek.py): live offset + landing point while you tap / hold -->
+				<control type="label"><left>0</left><top>26</top><width>460</width><height>48</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>ghost_accent</textcolor>
+					<label>$INFO[Window(Home).Property(ghost.seek.off)]</label><visible>!String.IsEmpty(Window(Home).Property(ghost.seek.active)) + String.IsEmpty(Window(Home).Property(ghost.seek.neg))</visible></control>
+				<control type="label"><left>0</left><top>26</top><width>460</width><height>48</height><align>center</align><aligny>center</aligny><font>GhostMono54</font><textcolor>ghost_hot</textcolor>
+					<label>$INFO[Window(Home).Property(ghost.seek.off)]</label><visible>!String.IsEmpty(Window(Home).Property(ghost.seek.active)) + !String.IsEmpty(Window(Home).Property(ghost.seek.neg))</visible></control>
+				<control type="label"><left>0</left><top>70</top><width>460</width><height>24</height><align>center</align><font>font12</font><textcolor>CCE6FBFF</textcolor>
+					<label>LANDING  $INFO[Window(Home).Property(ghost.seek.to)]  [COLOR 66E6FBFF]/[/COLOR]  $INFO[Player.Duration]</label><visible>!String.IsEmpty(Window(Home).Property(ghost.seek.active))</visible></control>
+			</control>
+			<control type="group">
+				<visible>VideoPlayer.Content(LiveTV)</visible>
+				<control type="group">
+					<visible>Player.SeekEnabled + VideoPlayer.HasEPG</visible>
+					<include content="PVRProgress">
+						<param name="ts_bar_top" value="70"/>
+						<param name="epg_bar_top" value="78"/>
+						<param name="ts_bar_height" value="8"/>
+						<param name="epg_bar_height" value="8"/>
+					</include>
+				</control>
+				<control type="group">
+					<visible>Player.SeekEnabled + !VideoPlayer.HasEPG</visible>
+					<include content="PVRProgress">
+						<param name="ts_bar_top" value="70"/>
+						<param name="ts_bar_height" value="16"/>
+					</include>
+				</control>
+				<control type="group">
+					<visible>!Player.SeekEnabled + VideoPlayer.HasEPG</visible>
+					<include content="PVRProgress">
+						<param name="epg_bar_top" value="70"/>
+						<param name="epg_bar_height" value="16"/>
+					</include>
+				</control>
+				<control type="group">
+					<visible>!Player.SeekEnabled + !VideoPlayer.HasEPG</visible>
+					<include content="PVRProgress"/>
+				</control>
+				<control type="slider" id="403">
+					<left>0</left>
+					<top>65</top>
+					<width>100%</width>
+					<height>26</height>
+					<texturesliderbar colordiffuse="00FFFFFF">osd/progress/nub_bar.png</texturesliderbar>
+					<textureslidernib colordiffuse="button_focus">osd/progress/nub_bar.png</textureslidernib>
+					<textureslidernibfocus colordiffuse="button_focus">colors/white.png</textureslidernibfocus>
+					<visible>Player.SeekEnabled + !Player.ChannelPreviewActive</visible>
+				</control>
+			</control>
+			<!-- GHOSTLINE seek bar: glowing strip that lights up only as far as you've watched (breathes like the
+			     home-screen light strip) + white playhead with a black center. The old Estuary bar is gone. -->
+			<control type="group">
+				<visible>!VideoPlayer.Content(LiveTV)</visible>
+				<control type="image"><left>54</left><top>76</top><width>1812</width><height>2</height><texture colordiffuse="22E6FBFF">special://skin/media/ghost/white.png</texture></control>
+				<control type="progress">
+					<left>54</left><top>62</top><width>1800</width><height>30</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg30.png</texturebg><lefttexture /><righttexture />
+					<midtexture colordiffuse="9900ECFF">special://skin/media/ghost/seek2/glow30.png</midtexture>
+					<info>Player.Progress</info>
+					<animation effect="fade" start="100" end="30" time="1500" tween="sine" easing="inout" condition="true" pulse="true">Conditional</animation>
+				</control>
+				<control type="progress">
+					<left>54</left><top>62</top><width>1800</width><height>30</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg30.png</texturebg><lefttexture /><righttexture />
+					<midtexture colordiffuse="5500ECFF">special://skin/media/ghost/seek2/glow30.png</midtexture>
+					<info>Player.Progress</info>
+				</control>
+				<control type="progress">
+					<left>54</left><top>75</top><width>1800</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture />
+					<midtexture>special://skin/media/ghost/seek2/core_blue.png</midtexture>
+					<info>Player.Progress</info>
+				</control>
+				<!-- sweep frames hidden at 0%: Kodi draws a zero-width progress fill at the image's natural width (the old glitch) -->
+				<control type="group"><visible>Integer.IsGreater(Player.Progress,0)</visible>
+				<!-- light-blue + red pulses sweeping left to right over the watched part: 144 still frames at 60 fps
+				     (each frame is a progress bar, so it always stops exactly at the playhead) -->
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f000.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="0"/><effect type="fade" start="100" end="0" time="1" delay="17"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f001.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="17"/><effect type="fade" start="100" end="0" time="1" delay="33"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f002.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="33"/><effect type="fade" start="100" end="0" time="1" delay="50"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f003.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="50"/><effect type="fade" start="100" end="0" time="1" delay="67"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f004.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="67"/><effect type="fade" start="100" end="0" time="1" delay="83"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f005.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="83"/><effect type="fade" start="100" end="0" time="1" delay="100"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f006.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="100"/><effect type="fade" start="100" end="0" time="1" delay="117"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f007.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="117"/><effect type="fade" start="100" end="0" time="1" delay="133"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f008.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="133"/><effect type="fade" start="100" end="0" time="1" delay="150"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f009.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="150"/><effect type="fade" start="100" end="0" time="1" delay="167"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f010.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="167"/><effect type="fade" start="100" end="0" time="1" delay="183"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f011.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="183"/><effect type="fade" start="100" end="0" time="1" delay="200"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f012.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="200"/><effect type="fade" start="100" end="0" time="1" delay="217"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f013.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="217"/><effect type="fade" start="100" end="0" time="1" delay="233"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f014.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="233"/><effect type="fade" start="100" end="0" time="1" delay="250"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f015.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="250"/><effect type="fade" start="100" end="0" time="1" delay="267"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f016.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="267"/><effect type="fade" start="100" end="0" time="1" delay="283"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f017.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="283"/><effect type="fade" start="100" end="0" time="1" delay="300"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f018.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="300"/><effect type="fade" start="100" end="0" time="1" delay="317"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f019.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="317"/><effect type="fade" start="100" end="0" time="1" delay="333"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f020.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="333"/><effect type="fade" start="100" end="0" time="1" delay="350"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f021.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="350"/><effect type="fade" start="100" end="0" time="1" delay="367"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f022.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="367"/><effect type="fade" start="100" end="0" time="1" delay="383"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f023.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="383"/><effect type="fade" start="100" end="0" time="1" delay="400"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f024.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="400"/><effect type="fade" start="100" end="0" time="1" delay="417"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f025.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="417"/><effect type="fade" start="100" end="0" time="1" delay="433"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f026.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="433"/><effect type="fade" start="100" end="0" time="1" delay="450"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f027.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="450"/><effect type="fade" start="100" end="0" time="1" delay="467"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f028.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="467"/><effect type="fade" start="100" end="0" time="1" delay="483"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f029.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="483"/><effect type="fade" start="100" end="0" time="1" delay="500"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f030.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="500"/><effect type="fade" start="100" end="0" time="1" delay="517"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f031.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="517"/><effect type="fade" start="100" end="0" time="1" delay="533"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f032.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="533"/><effect type="fade" start="100" end="0" time="1" delay="550"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f033.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="550"/><effect type="fade" start="100" end="0" time="1" delay="567"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f034.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="567"/><effect type="fade" start="100" end="0" time="1" delay="583"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f035.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="583"/><effect type="fade" start="100" end="0" time="1" delay="600"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f036.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="600"/><effect type="fade" start="100" end="0" time="1" delay="617"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f037.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="617"/><effect type="fade" start="100" end="0" time="1" delay="633"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f038.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="633"/><effect type="fade" start="100" end="0" time="1" delay="650"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f039.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="650"/><effect type="fade" start="100" end="0" time="1" delay="667"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f040.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="667"/><effect type="fade" start="100" end="0" time="1" delay="683"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f041.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="683"/><effect type="fade" start="100" end="0" time="1" delay="700"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f042.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="700"/><effect type="fade" start="100" end="0" time="1" delay="717"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f043.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="717"/><effect type="fade" start="100" end="0" time="1" delay="733"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f044.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="733"/><effect type="fade" start="100" end="0" time="1" delay="750"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f045.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="750"/><effect type="fade" start="100" end="0" time="1" delay="767"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f046.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="767"/><effect type="fade" start="100" end="0" time="1" delay="783"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f047.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="783"/><effect type="fade" start="100" end="0" time="1" delay="800"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f048.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="800"/><effect type="fade" start="100" end="0" time="1" delay="817"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f049.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="817"/><effect type="fade" start="100" end="0" time="1" delay="833"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f050.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="833"/><effect type="fade" start="100" end="0" time="1" delay="850"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f051.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="850"/><effect type="fade" start="100" end="0" time="1" delay="867"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f052.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="867"/><effect type="fade" start="100" end="0" time="1" delay="883"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f053.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="883"/><effect type="fade" start="100" end="0" time="1" delay="900"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f054.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="900"/><effect type="fade" start="100" end="0" time="1" delay="917"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f055.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="917"/><effect type="fade" start="100" end="0" time="1" delay="933"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f056.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="933"/><effect type="fade" start="100" end="0" time="1" delay="950"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f057.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="950"/><effect type="fade" start="100" end="0" time="1" delay="967"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f058.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="967"/><effect type="fade" start="100" end="0" time="1" delay="983"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f059.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="983"/><effect type="fade" start="100" end="0" time="1" delay="1000"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f060.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1000"/><effect type="fade" start="100" end="0" time="1" delay="1017"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f061.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1017"/><effect type="fade" start="100" end="0" time="1" delay="1033"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f062.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1033"/><effect type="fade" start="100" end="0" time="1" delay="1050"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f063.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1050"/><effect type="fade" start="100" end="0" time="1" delay="1067"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f064.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1067"/><effect type="fade" start="100" end="0" time="1" delay="1083"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f065.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1083"/><effect type="fade" start="100" end="0" time="1" delay="1100"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f066.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1100"/><effect type="fade" start="100" end="0" time="1" delay="1117"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f067.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1117"/><effect type="fade" start="100" end="0" time="1" delay="1133"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f068.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1133"/><effect type="fade" start="100" end="0" time="1" delay="1150"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f069.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1150"/><effect type="fade" start="100" end="0" time="1" delay="1167"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f070.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1167"/><effect type="fade" start="100" end="0" time="1" delay="1183"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f071.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1183"/><effect type="fade" start="100" end="0" time="1" delay="1200"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f072.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1200"/><effect type="fade" start="100" end="0" time="1" delay="1217"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f073.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1217"/><effect type="fade" start="100" end="0" time="1" delay="1233"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f074.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1233"/><effect type="fade" start="100" end="0" time="1" delay="1250"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f075.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1250"/><effect type="fade" start="100" end="0" time="1" delay="1267"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f076.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1267"/><effect type="fade" start="100" end="0" time="1" delay="1283"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f077.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1283"/><effect type="fade" start="100" end="0" time="1" delay="1300"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f078.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1300"/><effect type="fade" start="100" end="0" time="1" delay="1317"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f079.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1317"/><effect type="fade" start="100" end="0" time="1" delay="1333"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f080.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1333"/><effect type="fade" start="100" end="0" time="1" delay="1350"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f081.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1350"/><effect type="fade" start="100" end="0" time="1" delay="1367"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f082.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1367"/><effect type="fade" start="100" end="0" time="1" delay="1383"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f083.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1383"/><effect type="fade" start="100" end="0" time="1" delay="1400"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f084.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1400"/><effect type="fade" start="100" end="0" time="1" delay="1417"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f085.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1417"/><effect type="fade" start="100" end="0" time="1" delay="1433"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f086.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1433"/><effect type="fade" start="100" end="0" time="1" delay="1450"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f087.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1450"/><effect type="fade" start="100" end="0" time="1" delay="1467"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f088.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1467"/><effect type="fade" start="100" end="0" time="1" delay="1483"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f089.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1483"/><effect type="fade" start="100" end="0" time="1" delay="1500"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f090.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1500"/><effect type="fade" start="100" end="0" time="1" delay="1517"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f091.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1517"/><effect type="fade" start="100" end="0" time="1" delay="1533"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f092.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1533"/><effect type="fade" start="100" end="0" time="1" delay="1550"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f093.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1550"/><effect type="fade" start="100" end="0" time="1" delay="1567"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f094.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1567"/><effect type="fade" start="100" end="0" time="1" delay="1583"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f095.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1583"/><effect type="fade" start="100" end="0" time="1" delay="1600"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f096.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1600"/><effect type="fade" start="100" end="0" time="1" delay="1617"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f097.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1617"/><effect type="fade" start="100" end="0" time="1" delay="1633"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f098.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1633"/><effect type="fade" start="100" end="0" time="1" delay="1650"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f099.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1650"/><effect type="fade" start="100" end="0" time="1" delay="1667"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f100.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1667"/><effect type="fade" start="100" end="0" time="1" delay="1683"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f101.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1683"/><effect type="fade" start="100" end="0" time="1" delay="1700"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f102.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1700"/><effect type="fade" start="100" end="0" time="1" delay="1717"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f103.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1717"/><effect type="fade" start="100" end="0" time="1" delay="1733"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f104.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1733"/><effect type="fade" start="100" end="0" time="1" delay="1750"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f105.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1750"/><effect type="fade" start="100" end="0" time="1" delay="1767"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f106.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1767"/><effect type="fade" start="100" end="0" time="1" delay="1783"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f107.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1783"/><effect type="fade" start="100" end="0" time="1" delay="1800"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f108.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1800"/><effect type="fade" start="100" end="0" time="1" delay="1817"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f109.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1817"/><effect type="fade" start="100" end="0" time="1" delay="1833"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f110.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1833"/><effect type="fade" start="100" end="0" time="1" delay="1850"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f111.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1850"/><effect type="fade" start="100" end="0" time="1" delay="1867"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f112.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1867"/><effect type="fade" start="100" end="0" time="1" delay="1883"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f113.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1883"/><effect type="fade" start="100" end="0" time="1" delay="1900"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f114.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1900"/><effect type="fade" start="100" end="0" time="1" delay="1917"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f115.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1917"/><effect type="fade" start="100" end="0" time="1" delay="1933"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f116.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1933"/><effect type="fade" start="100" end="0" time="1" delay="1950"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f117.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1950"/><effect type="fade" start="100" end="0" time="1" delay="1967"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f118.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1967"/><effect type="fade" start="100" end="0" time="1" delay="1983"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f119.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="1983"/><effect type="fade" start="100" end="0" time="1" delay="2000"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f120.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2000"/><effect type="fade" start="100" end="0" time="1" delay="2017"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f121.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2017"/><effect type="fade" start="100" end="0" time="1" delay="2033"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f122.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2033"/><effect type="fade" start="100" end="0" time="1" delay="2050"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f123.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2050"/><effect type="fade" start="100" end="0" time="1" delay="2067"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f124.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2067"/><effect type="fade" start="100" end="0" time="1" delay="2083"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f125.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2083"/><effect type="fade" start="100" end="0" time="1" delay="2100"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f126.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2100"/><effect type="fade" start="100" end="0" time="1" delay="2117"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f127.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2117"/><effect type="fade" start="100" end="0" time="1" delay="2133"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f128.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2133"/><effect type="fade" start="100" end="0" time="1" delay="2150"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f129.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2150"/><effect type="fade" start="100" end="0" time="1" delay="2167"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f130.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2167"/><effect type="fade" start="100" end="0" time="1" delay="2183"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f131.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2183"/><effect type="fade" start="100" end="0" time="1" delay="2200"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f132.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2200"/><effect type="fade" start="100" end="0" time="1" delay="2217"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f133.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2217"/><effect type="fade" start="100" end="0" time="1" delay="2233"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f134.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2233"/><effect type="fade" start="100" end="0" time="1" delay="2250"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f135.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2250"/><effect type="fade" start="100" end="0" time="1" delay="2267"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f136.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2267"/><effect type="fade" start="100" end="0" time="1" delay="2283"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f137.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2283"/><effect type="fade" start="100" end="0" time="1" delay="2300"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f138.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2300"/><effect type="fade" start="100" end="0" time="1" delay="2317"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f139.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2317"/><effect type="fade" start="100" end="0" time="1" delay="2333"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f140.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2333"/><effect type="fade" start="100" end="0" time="1" delay="2350"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f141.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2350"/><effect type="fade" start="100" end="0" time="1" delay="2367"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f142.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2367"/><effect type="fade" start="100" end="0" time="1" delay="2383"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				<control type="progress"><left>45</left><top>75</top><width>1835</width><height>4</height>
+					<texturebg>special://skin/media/ghost/seek2/pbg4.png</texturebg><lefttexture /><righttexture /><midtexture>special://skin/media/ghost/seek2/sweep60/f143.png</midtexture><info>Player.Progress</info>
+					<animation type="Conditional" condition="true" loop="true" reversible="false"><effect type="fade" start="0" end="100" time="1" delay="2383"/><effect type="fade" start="100" end="0" time="1" delay="2400"/><effect type="fade" start="100" end="100" time="1" delay="2399"/></animation></control>
+				</control>
+				<control type="slider" id="401">
+					<left>40</left><top>63</top><width>1840</width><height>28</height>
+					<texturesliderbar>special://skin/media/ghost/seek2/hit1840.png</texturesliderbar>
+					<textureslidernib>special://skin/media/ghost/seek2/head28.png</textureslidernib>
+					<textureslidernibfocus>special://skin/media/ghost/seek2/head28.png</textureslidernibfocus>
+					<visible>Player.SeekEnabled</visible>
+				</control>
+			</control>
+		</control>
+		<control type="group">
+			<visible>!Window.IsVisible(playerprocessinfo)</visible>
+			<visible>[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + VideoPlayer.Content(LiveTV)</visible>
+			<visible>Player.ShowInfo | Window.IsActive(fullscreeninfo) | !Player.Seeking | !Player.HasPerformedSeek(3) | !Player.Forwarding | !Player.Rewinding | !Player.Paused</visible>
+			<animation effect="fade" start="0" end="100" time="300" delay="250">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="100">Hidden</animation>
+			<animation effect="slide" end="0,-20" time="150" condition="VideoPlayer.Content(LiveTV)">conditional</animation>
+			<bottom>0</bottom>
+			<height>380</height>
+			<control type="label">
+				<left>20</left>
+				<width>80%</width>
+				<top>-200</top>
+				<height>25</height>
+				<label>$INFO[VideoPlayer.ChannelName]</label>
+				<shadowcolor>text_shadow</shadowcolor>
+				<font>font45_title</font>
+			</control>
+			<control type="label">
+				<left>20</left>
+				<width>290</width>
+				<top>-160</top>
+				<height>25</height>
+				<label>$INFO[VideoPlayer.ChannelNumberLabel]</label>
+				<shadowcolor>text_shadow</shadowcolor>
+				<font>WeatherTemp</font>
+			</control>
+			<control type="image">
+				<left>0</left>
+				<width>100%</width>
+				<height>240</height>
+				<texture>dialogs/dialog-bg-nobo.png</texture>
+			</control>
+			<control type="image">
+				<left>20</left>
+				<top>20</top>
+				<width>200</width>
+				<height>200</height>
+				<aspectratio aligny="center">keep</aspectratio>
+				<texture>$INFO[Player.Icon]</texture>
+			</control>
+			<control type="textbox">
+				<left>240</left>
+				<top>10</top>
+				<right>20</right>
+				<height>160</height>
+				<label fallback="19055">$INFO[VideoPlayer.Plot]</label>
+				<align>justify</align>
+				<autoscroll delay="5000" repeat="7500" time="5000"></autoscroll>
+				<visible>String.IsEmpty(PVR.EpgEventIcon)</visible>
+			</control>
+			<control type="textbox">
+				<left>240</left>
+				<top>10</top>
+				<right>240</right>
+				<height>160</height>
+				<label fallback="19055">$INFO[VideoPlayer.Plot]</label>
+				<align>justify</align>
+				<autoscroll delay="5000" repeat="7500" time="5000"></autoscroll>
+				<visible>!String.IsEmpty(PVR.EpgEventIcon)</visible>
+			</control>
+			<control type="image">
+				<right>20</right>
+				<top>20</top>
+				<width>200</width>
+				<height>200</height>
+				<aspectratio aligny="center">keep</aspectratio>
+				<texture fallback="DefaultTVShows.png">$INFO[PVR.EpgEventIcon]</texture>
+				<visible>!String.IsEmpty(PVR.EpgEventIcon)</visible>
+			</control>
+			<control type="label">
+				<left>240</left>
+				<top>180</top>
+				<right>20</right>
+				<height>25</height>
+				<label>$VAR[OSDNextLabelVar]</label>
+				<visible>VideoPlayer.HasEpg + !RDS.HasRadioText</visible>
+			</control>
+			<control type="label">
+				<left>240</left>
+				<top>180</top>
+				<height>25</height>
+				<label>[COLOR grey]$LOCALIZE[14304]: [/COLOR]$INFO[RDS.GetLine(0)]</label>
+				<visible>RDS.HasRadioText</visible>
+			</control>
+		</control>
+		<control type="group">
+			<visible>!Window.IsVisible(playerprocessinfo)</visible>
+			<visible>[Player.ShowInfo | Window.IsActive(fullscreeninfo)] + !VideoPlayer.Content(LiveTV) + Window.IsActive(fullscreenvideo)</visible>
+			<visible>Player.ShowInfo | Window.IsActive(fullscreeninfo) | !Player.Seeking | !Player.HasPerformedSeek(3) | !Player.Forwarding | !Player.Rewinding | !Player.Paused</visible>
+			<animation effect="fade" start="0" end="100" time="300" delay="250">Visible</animation>
+			<animation effect="fade" start="100" end="0" time="100">Hidden</animation>
+			<bottom>0</bottom>
+			<height>470</height>
+			<control type="image">
+				<left>0</left>
+				<width>100%</width>
+				<height>330</height>
+				<texture>dialogs/dialog-bg-nobo.png</texture>
+			</control>
+			<control type="image">
+				<depth>DepthOSD+</depth>
+				<left>10</left>
+				<bottom>145</bottom>
+				<width>400</width>
+				<height>600</height>
+				<aspectratio aligny="bottom">keep</aspectratio>
+				<texture fallback="DefaultVideo.png" background="true">$VAR[NowPlayingPosterVar]</texture>
+				<bordertexture border="21" infill="false">overlays/shadow.png</bordertexture>
+				<bordersize>20</bordersize>
+				<include>OpenClose_Left</include>
+			</control>
+			<control type="grouplist">
+				<left>420</left>
+				<top>10</top>
+				<right>20</right>
+				<height>300</height>
+				<align>left</align>
+				<orientation>vertical</orientation>
+				<itemgap>10</itemgap>
+				<control type="textbox">
+					<height>294</height>
+					<label fallback="10005">$INFO[VideoPlayer.Tagline,[B],[/B][CR]]$INFO[VideoPlayer.Plot]</label>
+					<align>left</align>
+					<autoscroll delay="5000" repeat="7500" time="5000"></autoscroll>
+					<visible>Integer.IsGreaterOrEqual(Playlist.Position(video), Playlist.Length(video))</visible>
+				</control>
+				<control type="textbox">
+					<height>250</height>
+					<label fallback="10005">$INFO[VideoPlayer.Tagline,[B],[/B][CR]]$INFO[VideoPlayer.Plot]</label>
+					<align>left</align>
+					<autoscroll delay="5000" repeat="7500" time="5000"></autoscroll>
+					<visible>Integer.IsLess(Playlist.Position(video), Playlist.Length(video))</visible>
+				</control>
+				<control type="label">
+					<height>50</height>
+					<label>$VAR[OSDNextLabelVar]</label>
+					<visible>Integer.IsLess(Playlist.Position(video), Playlist.Length(video))</visible>
+				</control>
+			</control>
+		</control>
+	</controls>
+</window>

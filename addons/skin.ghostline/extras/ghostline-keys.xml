@@ -1,0 +1,132 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- GHOSTLINE keys while watching (controls closed):
+       Up / Down            = bring up the controls (never chapter skipping, on any remote / keyboard / controller)
+       Left / Right         = GHOSTLINE scrub: single presses 10 s, rapid taps or holding speed up (ghost_seek.py)
+       Back / Esc / B       = Stop (your spot and watch history always save)
+       Page / channel keys  = do nothing (no accidental chapter jumps)
+       Mouse double-click   = YouTube-style 10 s jump (ghost_tap.py) -->
+<keymap>
+  <!-- HOLD BACK anywhere = straight to the home screen (a normal press still goes back one screen, instantly) -->
+  <global>
+    <keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard>
+    <remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote>
+  </global>
+  <FullscreenVideo>
+    <keyboard>
+      <up>OSD</up>
+      <down>OSD</down>
+      <left>RunScript(special://skin/scripts/ghost_seek.py,L)</left>
+      <right>RunScript(special://skin/scripts/ghost_seek.py,R)</right>
+      <pageup>noop</pageup>
+      <pagedown>noop</pagedown>
+      <escape>Stop</escape>
+      <backspace>Stop</backspace>
+      <browser_back>Stop</browser_back>
+      <backspace mod="longpress">Stop</backspace>
+      <browser_back mod="longpress">Stop</browser_back>
+    </keyboard>
+    <remote>
+      <up>OSD</up>
+      <down>OSD</down>
+      <left>RunScript(special://skin/scripts/ghost_seek.py,L)</left>
+      <right>RunScript(special://skin/scripts/ghost_seek.py,R)</right>
+      <pageplus>noop</pageplus>
+      <pageminus>noop</pageminus>
+      <back>Stop</back>
+      <back mod="longpress">Stop</back>
+    </remote>
+    <gamepad>
+      <dpadup>OSD</dpadup>
+      <dpaddown>OSD</dpaddown>
+      <dpadleft>RunScript(special://skin/scripts/ghost_seek.py,L)</dpadleft>
+      <dpadright>RunScript(special://skin/scripts/ghost_seek.py,R)</dpadright>
+      <leftthumbstickup>OSD</leftthumbstickup>
+      <leftthumbstickdown>OSD</leftthumbstickdown>
+      <back>Stop</back>
+      <b>Stop</b>
+    </gamepad>
+    <joystick profile="game.controller.default">
+      <up>OSD</up>
+      <down>OSD</down>
+      <left>RunScript(special://skin/scripts/ghost_seek.py,L)</left>
+      <right>RunScript(special://skin/scripts/ghost_seek.py,R)</right>
+      <leftstick direction="up">OSD</leftstick>
+      <leftstick direction="down">OSD</leftstick>
+      <leftstick direction="left">RunScript(special://skin/scripts/ghost_seek.py,L)</leftstick>
+      <leftstick direction="right">RunScript(special://skin/scripts/ghost_seek.py,R)</leftstick>
+      <b>Stop</b>
+      <back>Stop</back>
+    </joystick>
+    <joystick profile="game.controller.remote">
+      <up>OSD</up>
+      <down>OSD</down>
+      <left>RunScript(special://skin/scripts/ghost_seek.py,L)</left>
+      <right>RunScript(special://skin/scripts/ghost_seek.py,R)</right>
+      <back>Stop</back>
+    </joystick>
+    <mouse>
+      <doubleclick id="0">RunScript(special://skin/scripts/ghost_tap.py,D)</doubleclick>
+      <rightclick id="0">Stop</rightclick>
+    </mouse>
+  </FullscreenVideo>
+  <VideoOSD>
+    <mouse>
+      <doubleclick id="0">RunScript(special://skin/scripts/ghost_tap.py,D)</doubleclick>
+    </mouse>
+  </VideoOSD>
+  <!-- revolving card rows: the wheel glides the row one card per notch (rows themselves ignore the mouse,
+       so the wheel is turned into Left/Right; the click targets over the cards pass it on to their row) -->
+  <Home>
+    <mouse><wheelup>Left</wheelup><wheeldown>Right</wheeldown></mouse>
+    <!-- BACK on the home screen: jump to the top row (Recently Watched) -->
+    <!-- holding BACK here too = top row (Kodi's own default for this was the power menu) -->
+    <keyboard><browser_back>RunScript(special://skin/scripts/ghost_hop.py,5101,0,now)</browser_back><backspace>RunScript(special://skin/scripts/ghost_hop.py,5101,0,now)</backspace>
+      <browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,5101,0,now)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,5101,0,now)</backspace>
+      <!-- every letter feeds the secret-code listener only (no letter can open a menu or leave Home) -->
+      <a>RunScript(special://skin/scripts/ghost_code.py,a)</a><b>RunScript(special://skin/scripts/ghost_code.py,b)</b><c>RunScript(special://skin/scripts/ghost_code.py,c)</c><d>RunScript(special://skin/scripts/ghost_code.py,d)</d><e>RunScript(special://skin/scripts/ghost_code.py,e)</e><f>RunScript(special://skin/scripts/ghost_code.py,f)</f><g>RunScript(special://skin/scripts/ghost_code.py,g)</g><h>RunScript(special://skin/scripts/ghost_code.py,h)</h><i>RunScript(special://skin/scripts/ghost_code.py,i)</i><j>RunScript(special://skin/scripts/ghost_code.py,j)</j><k>RunScript(special://skin/scripts/ghost_code.py,k)</k><l>RunScript(special://skin/scripts/ghost_code.py,l)</l><m>RunScript(special://skin/scripts/ghost_code.py,m)</m><n>RunScript(special://skin/scripts/ghost_code.py,n)</n><o>RunScript(special://skin/scripts/ghost_code.py,o)</o><p>RunScript(special://skin/scripts/ghost_code.py,p)</p><q>RunScript(special://skin/scripts/ghost_code.py,q)</q><r>RunScript(special://skin/scripts/ghost_code.py,r)</r><s>RunScript(special://skin/scripts/ghost_code.py,s)</s><t>RunScript(special://skin/scripts/ghost_code.py,t)</t><u>RunScript(special://skin/scripts/ghost_code.py,u)</u><v>RunScript(special://skin/scripts/ghost_code.py,v)</v><w>RunScript(special://skin/scripts/ghost_code.py,w)</w><x>RunScript(special://skin/scripts/ghost_code.py,x)</x><y>RunScript(special://skin/scripts/ghost_code.py,y)</y><z>RunScript(special://skin/scripts/ghost_code.py,z)</z></keyboard>
+    <remote><back>RunScript(special://skin/scripts/ghost_hop.py,5101,0,now)</back><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,5101,0,now)</back></remote>
+  </Home>
+  <Videos>
+    <mouse><wheelup>Left</wheelup><wheeldown>Right</wheeldown></mouse>
+  </Videos>
+  <!-- HOLD BACK = home on every screen/pop-up that has its own BACK mapping (those override a global hold) -->
+  <MovieInformation><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></MovieInformation>
+  <Videos><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Videos>
+  <VideoPlaylist><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></VideoPlaylist>
+  <MediaFilter><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></MediaFilter>
+  <FileBrowser><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></FileBrowser>
+  <FileManager><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></FileManager>
+  <Settings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Settings>
+  <SystemSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></SystemSettings>
+  <PlayerSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></PlayerSettings>
+  <MediaSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></MediaSettings>
+  <ServiceSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></ServiceSettings>
+  <InterfaceSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></InterfaceSettings>
+  <Profiles><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Profiles>
+  <systeminfo><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></systeminfo>
+  <shutdownmenu><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></shutdownmenu>
+  <submenu><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></submenu>
+  <AddonInformation><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></AddonInformation>
+  <AddonSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></AddonSettings>
+  <Addon><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Addon>
+  <Programs><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Programs>
+  <Weather><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Weather>
+  <Pictures><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Pictures>
+  <PictureInfo><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></PictureInfo>
+  <SlideShow><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></SlideShow>
+  <Music><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></Music>
+  <MusicInformation><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></MusicInformation>
+  <MusicPlaylist><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></MusicPlaylist>
+  <MusicPlaylistEditor><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></MusicPlaylistEditor>
+  <FavouritesBrowser><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></FavouritesBrowser>
+  <TextViewer><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></TextViewer>
+  <PVRSettings><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></PVRSettings>
+  <PVROSDChannels><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></PVROSDChannels>
+  <PVRChannelGuide><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></PVRChannelGuide>
+  <TVGuide><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></TVGuide>
+  <RadioGuide><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></RadioGuide>
+  <ContextMenu><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></ContextMenu>
+  <SelectDialog><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></SelectDialog>
+  <YesNoDialog><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></YesNoDialog>
+  <OkDialog><keyboard><browser_back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</browser_back><backspace mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</backspace></keyboard><remote><back mod="longpress">RunScript(special://skin/scripts/ghost_hop.py,home)</back></remote></OkDialog>
+</keymap>

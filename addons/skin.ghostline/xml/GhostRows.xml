@@ -1,0 +1,1111 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<includes>
+  <include name="GhostRowsPC">
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5101).NumItems,0) | Container(5101).IsUpdating] + [[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]] | [String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]]</visible>
+        <animation type="Conditional" condition="[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5201">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]01[/COLOR]  [COLOR ghost_accent]//[/COLOR]  RECENTLY WATCHED</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]01[/COLOR]  [COLOR ghost_accent]//[/COLOR]     RECENTLY WATCHED</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5101">
+          <left>0</left><top>56</top><width>1810</width><height>188</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9790</onup><ondown condition="Integer.IsGreater(Container(5118).NumItems,0)">5118</ondown><ondown condition="!Integer.IsGreater(Container(5118).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5101:5101,5118,5103,5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5101,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5101).NumItems,0) | Container(5101).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="312" height="174">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>288</width><height>162</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$VAR[GhostWideArt]</texture></control>
+            <control type="image"><left>0</left><top>106</top><width>288</width><height>56</height><texture colordiffuse="CC03040A">ghost/white.png</texture></control>
+            <control type="label"><left>12</left><top>107</top><width>264</width><height>30</height><font>font12</font><textcolor>FFE6FBFF</textcolor><label>$VAR[GhostWideTitle]</label></control>
+            <control type="label"><left>12</left><top>133</top><width>264</width><height>24</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>$VAR[GhostWideSub]</label></control>
+            <control type="progress"><left>0</left><top>157</top><width>288</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="312" height="174">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>288</width><height>162</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$VAR[GhostWideArt]</texture></control>
+            <control type="image"><left>0</left><top>106</top><width>288</width><height>56</height><texture colordiffuse="CC03040A">ghost/white.png</texture></control>
+            <control type="label"><left>12</left><top>107</top><width>264</width><height>30</height><font>font12</font><textcolor>FFE6FBFF</textcolor><label>$VAR[GhostWideTitle]</label></control>
+            <control type="label"><left>12</left><top>133</top><width>264</width><height>24</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>$VAR[GhostWideSub]</label></control>
+            <control type="progress"><left>0</left><top>157</top><width>288</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+            <control type="image"><left>-5</left><top>-5</top><width>298</width><height>172</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">plugin://plugin.video.ghostline/?mode=recent&amp;r=$INFO[Window(Home).Property(ghost.recent.stamp)]</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5118).NumItems,0) | Container(5118).IsUpdating] + [[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]] | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]] | String.IsEqual(Window(home).Property(ghost.row),5103)]</visible>
+        <animation type="Conditional" condition="[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]" reversible="false"><effect type="slide" start="0,0" end="0,252" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5103)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5218">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]02[/COLOR]  [COLOR ghost_accent]//[/COLOR]  NEW TO GHOSTLINE</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]02[/COLOR]  [COLOR ghost_accent]//[/COLOR]     NEW TO GHOSTLINE</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5118">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup condition="Integer.IsGreater(Container(5101).NumItems,0)">5101</onup><onup condition="!Integer.IsGreater(Container(5101).NumItems,0)">9000</onup><ondown condition="Integer.IsGreater(Container(5103).NumItems,0)">5103</ondown><ondown condition="!Integer.IsGreater(Container(5103).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5118:5118,5103,5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5118,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5118).NumItems,0) | Container(5118).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">plugin://plugin.video.ghostline/?mode=new&amp;r=$INFO[Window(Home).Property(ghost.recent.stamp)]</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5103).NumItems,0) | Container(5103).IsUpdating] + [String.IsEqual(Window(home).Property(ghost.row),5103) | [String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]] | String.IsEqual(Window(home).Property(ghost.row),5104)]</visible>
+        <animation type="Conditional" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5103)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5104)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5103)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5203">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]03[/COLOR]  [COLOR ghost_accent]//[/COLOR]  MOVIES</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]03[/COLOR]  [COLOR ghost_accent]//[/COLOR]     MOVIES</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5103">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9791</onup><ondown condition="Integer.IsGreater(Container(5104).NumItems,0)">5104</ondown><ondown condition="!Integer.IsGreater(Container(5104).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5103:5103,5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5103,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5103).NumItems,0) | Container(5103).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos" sortby="random">videodb://movies/titles/</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5104).NumItems,0) | Container(5104).IsUpdating] + [String.IsEqual(Window(home).Property(ghost.row),5104) | String.IsEqual(Window(home).Property(ghost.row),5103) | String.IsEqual(Window(home).Property(ghost.row),5110)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5103)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5104)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5110)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5104)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5204">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]04[/COLOR]  [COLOR ghost_accent]//[/COLOR]  TV SHOWS</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]04[/COLOR]  [COLOR ghost_accent]//[/COLOR]     TV SHOWS</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5104">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup condition="Integer.IsGreater(Container(5103).NumItems,0)">5103</onup><onup condition="!Integer.IsGreater(Container(5103).NumItems,0)">9000</onup><ondown condition="Integer.IsGreater(Container(5110).NumItems,0)">5110</ondown><ondown condition="!Integer.IsGreater(Container(5110).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5104:5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5104,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5104).NumItems,0) | Container(5104).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos" sortby="random">videodb://tvshows/titles/</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5110) | String.IsEqual(Window(home).Property(ghost.row),5104) | String.IsEqual(Window(home).Property(ghost.row),5111)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5104)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5110)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5111)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5110)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5210">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]05[/COLOR]  [COLOR ghost_accent]//[/COLOR]  ACTION</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]05[/COLOR]  [COLOR ghost_accent]//[/COLOR]     ACTION</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5110">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9700</onup><ondown condition="Integer.IsGreater(Container(5111).NumItems,0)">5111</ondown><ondown condition="!Integer.IsGreater(Container(5111).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5110:5110,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5110,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_action_$INFO[Skin.String(ghost.g.action)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5110).NumItems,0) + !Container(5110).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5111) | String.IsEqual(Window(home).Property(ghost.row),5110) | String.IsEqual(Window(home).Property(ghost.row),5112)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5110)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5111)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5112)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5111)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5211">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]06[/COLOR]  [COLOR ghost_accent]//[/COLOR]  COMEDY</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]06[/COLOR]  [COLOR ghost_accent]//[/COLOR]     COMEDY</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5111">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9702</onup><ondown condition="Integer.IsGreater(Container(5112).NumItems,0)">5112</ondown><ondown condition="!Integer.IsGreater(Container(5112).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5111:5111,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5111,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_comedy_$INFO[Skin.String(ghost.g.comedy)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5111).NumItems,0) + !Container(5111).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5112) | String.IsEqual(Window(home).Property(ghost.row),5111) | String.IsEqual(Window(home).Property(ghost.row),5113)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5111)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5112)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5113)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5112)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5212">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]07[/COLOR]  [COLOR ghost_accent]//[/COLOR]  SITCOM</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]07[/COLOR]  [COLOR ghost_accent]//[/COLOR]     SITCOM</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5112">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup condition="Integer.IsGreater(Container(5111).NumItems,0)">5111</onup><onup condition="!Integer.IsGreater(Container(5111).NumItems,0)">9000</onup><ondown condition="Integer.IsGreater(Container(5113).NumItems,0)">5113</ondown><ondown condition="!Integer.IsGreater(Container(5113).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5112:5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5112,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_sitcom_$INFO[Skin.String(ghost.g.sitcom)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO MOVIES ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5112).NumItems,0) + !Container(5112).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5113) | String.IsEqual(Window(home).Property(ghost.row),5112) | String.IsEqual(Window(home).Property(ghost.row),5114)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5112)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5113)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5114)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5113)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5213">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]08[/COLOR]  [COLOR ghost_accent]//[/COLOR]  THRILLER</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]08[/COLOR]  [COLOR ghost_accent]//[/COLOR]     THRILLER</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5113">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9706</onup><ondown condition="Integer.IsGreater(Container(5114).NumItems,0)">5114</ondown><ondown condition="!Integer.IsGreater(Container(5114).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5113:5113,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5113,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_thriller_$INFO[Skin.String(ghost.g.thriller)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5113).NumItems,0) + !Container(5113).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5114) | String.IsEqual(Window(home).Property(ghost.row),5113) | String.IsEqual(Window(home).Property(ghost.row),5115)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5113)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5114)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5115)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5114)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5214">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]09[/COLOR]  [COLOR ghost_accent]//[/COLOR]  SCI-FI</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]09[/COLOR]  [COLOR ghost_accent]//[/COLOR]     SCI-FI</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5114">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9708</onup><ondown condition="Integer.IsGreater(Container(5115).NumItems,0)">5115</ondown><ondown condition="!Integer.IsGreater(Container(5115).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5114:5114,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5114,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_scifi_$INFO[Skin.String(ghost.g.scifi)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5114).NumItems,0) + !Container(5114).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5115) | String.IsEqual(Window(home).Property(ghost.row),5114) | String.IsEqual(Window(home).Property(ghost.row),5116)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5114)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5115)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5116)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5115)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5215">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]10[/COLOR]  [COLOR ghost_accent]//[/COLOR]  ADVENTURE</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]10[/COLOR]  [COLOR ghost_accent]//[/COLOR]     ADVENTURE</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5115">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9710</onup><ondown condition="Integer.IsGreater(Container(5116).NumItems,0)">5116</ondown><ondown condition="!Integer.IsGreater(Container(5116).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5115:5115,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5115,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_adventure_$INFO[Skin.String(ghost.g.adventure)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5115).NumItems,0) + !Container(5115).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5116) | String.IsEqual(Window(home).Property(ghost.row),5115) | String.IsEqual(Window(home).Property(ghost.row),5117)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5115)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5116)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5117)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5116)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5216">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]11[/COLOR]  [COLOR ghost_accent]//[/COLOR]  DRAMA</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]11[/COLOR]  [COLOR ghost_accent]//[/COLOR]     DRAMA</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5116">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9712</onup><ondown condition="Integer.IsGreater(Container(5117).NumItems,0)">5117</ondown><ondown condition="!Integer.IsGreater(Container(5117).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5116:5116,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5116,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_drama_$INFO[Skin.String(ghost.g.drama)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO MOVIES ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5116).NumItems,0) + !Container(5116).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5117) | String.IsEqual(Window(home).Property(ghost.row),5116)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5116)" reversible="false"><effect type="slide" start="0,0" end="0,333" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5117)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5117)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5217">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]12[/COLOR]  [COLOR ghost_accent]//[/COLOR]  ANIMATED</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]12[/COLOR]  [COLOR ghost_accent]//[/COLOR]     ANIMATED</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5117">
+          <left>0</left><top>56</top><width>1810</width><height>269</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9714</onup><ondown>noop</ondown>
+          <onfocus>SetProperty(ghost.row,5117,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="186" height="255">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="186" height="255">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>162</width><height>243</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>172</width><height>253</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_animated_$INFO[Skin.String(ghost.g.animated)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>157</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5117).NumItems,0) + !Container(5117).IsUpdating</visible>
+        </control>
+      </control>
+  </include>
+  <include name="GhostRowsTV">
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5101).NumItems,0) | Container(5101).IsUpdating] + [[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]] | [String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]]</visible>
+        <animation type="Conditional" condition="[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5201">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]01[/COLOR]  [COLOR ghost_accent]//[/COLOR]  RECENTLY WATCHED</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]01[/COLOR]  [COLOR ghost_accent]//[/COLOR]     RECENTLY WATCHED</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5101">
+          <left>0</left><top>56</top><width>1810</width><height>242</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9790</onup><ondown condition="Integer.IsGreater(Container(5118).NumItems,0)">5118</ondown><ondown condition="!Integer.IsGreater(Container(5118).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5101:5101,5118,5103,5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5101,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5101).NumItems,0) | Container(5101).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="408" height="228">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>384</width><height>216</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$VAR[GhostWideArt]</texture></control>
+            <control type="image"><left>0</left><top>160</top><width>384</width><height>56</height><texture colordiffuse="CC03040A">ghost/white.png</texture></control>
+            <control type="label"><left>12</left><top>161</top><width>360</width><height>30</height><font>font12</font><textcolor>FFE6FBFF</textcolor><label>$VAR[GhostWideTitle]</label></control>
+            <control type="label"><left>12</left><top>187</top><width>360</width><height>24</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>$VAR[GhostWideSub]</label></control>
+            <control type="progress"><left>0</left><top>211</top><width>384</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="408" height="228">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>384</width><height>216</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$VAR[GhostWideArt]</texture></control>
+            <control type="image"><left>0</left><top>160</top><width>384</width><height>56</height><texture colordiffuse="CC03040A">ghost/white.png</texture></control>
+            <control type="label"><left>12</left><top>161</top><width>360</width><height>30</height><font>font12</font><textcolor>FFE6FBFF</textcolor><label>$VAR[GhostWideTitle]</label></control>
+            <control type="label"><left>12</left><top>187</top><width>360</width><height>24</height><font>font10</font><textcolor>99E6FBFF</textcolor><label>$VAR[GhostWideSub]</label></control>
+            <control type="progress"><left>0</left><top>211</top><width>384</width><height>5</height><texturebg colordiffuse="40E6FBFF">ghost/white.png</texturebg><midtexture colordiffuse="ghost_hot">ghost/white.png</midtexture><info>ListItem.PercentPlayed</info><visible>Integer.IsGreater(ListItem.PercentPlayed,0)</visible></control>
+            <control type="image"><left>-5</left><top>-5</top><width>394</width><height>226</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">plugin://plugin.video.ghostline/?mode=recent&amp;r=$INFO[Window(Home).Property(ghost.recent.stamp)]</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5118).NumItems,0) | Container(5118).IsUpdating] + [[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]] | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]] | String.IsEqual(Window(home).Property(ghost.row),5103)]</visible>
+        <animation type="Conditional" condition="[[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + ![!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]" reversible="false"><effect type="slide" start="0,0" end="0,306" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5103)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5218">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]02[/COLOR]  [COLOR ghost_accent]//[/COLOR]  NEW TO GHOSTLINE</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]02[/COLOR]  [COLOR ghost_accent]//[/COLOR]     NEW TO GHOSTLINE</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5118">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup condition="Integer.IsGreater(Container(5101).NumItems,0)">5101</onup><onup condition="!Integer.IsGreater(Container(5101).NumItems,0)">9000</onup><ondown condition="Integer.IsGreater(Container(5103).NumItems,0)">5103</ondown><ondown condition="!Integer.IsGreater(Container(5103).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5118:5118,5103,5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5118,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5118).NumItems,0) | Container(5118).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">plugin://plugin.video.ghostline/?mode=new&amp;r=$INFO[Window(Home).Property(ghost.recent.stamp)]</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5103).NumItems,0) | Container(5103).IsUpdating] + [String.IsEqual(Window(home).Property(ghost.row),5103) | [String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]] | String.IsEqual(Window(home).Property(ghost.row),5104)]</visible>
+        <animation type="Conditional" condition="[String.IsEqual(Window(home).Property(ghost.row),5118) | [[String.IsEqual(Window(home).Property(ghost.row),5101) | String.IsEmpty(Window(home).Property(ghost.row))] + [!Integer.IsGreater(Container(5101).NumItems,0) + !Container(5101).IsUpdating]]]" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5103)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5104)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5103)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5203">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]03[/COLOR]  [COLOR ghost_accent]//[/COLOR]  MOVIES</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]03[/COLOR]  [COLOR ghost_accent]//[/COLOR]     MOVIES</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5103">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9791</onup><ondown condition="Integer.IsGreater(Container(5104).NumItems,0)">5104</ondown><ondown condition="!Integer.IsGreater(Container(5104).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5103:5103,5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5103,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5103).NumItems,0) | Container(5103).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos" sortby="random">videodb://movies/titles/</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[Integer.IsGreater(Container(5104).NumItems,0) | Container(5104).IsUpdating] + [String.IsEqual(Window(home).Property(ghost.row),5104) | String.IsEqual(Window(home).Property(ghost.row),5103) | String.IsEqual(Window(home).Property(ghost.row),5110)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5103)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5104)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5110)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5104)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5204">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]04[/COLOR]  [COLOR ghost_accent]//[/COLOR]  TV SHOWS</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]04[/COLOR]  [COLOR ghost_accent]//[/COLOR]     TV SHOWS</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5104">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup condition="Integer.IsGreater(Container(5103).NumItems,0)">5103</onup><onup condition="!Integer.IsGreater(Container(5103).NumItems,0)">9000</onup><ondown condition="Integer.IsGreater(Container(5110).NumItems,0)">5110</ondown><ondown condition="!Integer.IsGreater(Container(5110).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5104:5104,5110:9700,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5104,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>Integer.IsGreater(Container(5104).NumItems,0) | Container(5104).IsUpdating</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos" sortby="random">videodb://tvshows/titles/</content>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5110) | String.IsEqual(Window(home).Property(ghost.row),5104) | String.IsEqual(Window(home).Property(ghost.row),5111)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5104)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5110)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5111)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5110)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5210">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]05[/COLOR]  [COLOR ghost_accent]//[/COLOR]  ACTION</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]05[/COLOR]  [COLOR ghost_accent]//[/COLOR]     ACTION</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5110">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9700</onup><ondown condition="Integer.IsGreater(Container(5111).NumItems,0)">5111</ondown><ondown condition="!Integer.IsGreater(Container(5111).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5110:5110,5111:9702,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5110,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_action_$INFO[Skin.String(ghost.g.action)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5110).NumItems,0) + !Container(5110).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5111) | String.IsEqual(Window(home).Property(ghost.row),5110) | String.IsEqual(Window(home).Property(ghost.row),5112)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5110)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5111)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5112)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5111)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5211">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]06[/COLOR]  [COLOR ghost_accent]//[/COLOR]  COMEDY</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]06[/COLOR]  [COLOR ghost_accent]//[/COLOR]     COMEDY</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5111">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9702</onup><ondown condition="Integer.IsGreater(Container(5112).NumItems,0)">5112</ondown><ondown condition="!Integer.IsGreater(Container(5112).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5111:5111,5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5111,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_comedy_$INFO[Skin.String(ghost.g.comedy)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5111).NumItems,0) + !Container(5111).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5112) | String.IsEqual(Window(home).Property(ghost.row),5111) | String.IsEqual(Window(home).Property(ghost.row),5113)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5111)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5112)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5113)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5112)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5212">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]07[/COLOR]  [COLOR ghost_accent]//[/COLOR]  SITCOM</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]07[/COLOR]  [COLOR ghost_accent]//[/COLOR]     SITCOM</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5112">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup condition="Integer.IsGreater(Container(5111).NumItems,0)">5111</onup><onup condition="!Integer.IsGreater(Container(5111).NumItems,0)">9000</onup><ondown condition="Integer.IsGreater(Container(5113).NumItems,0)">5113</ondown><ondown condition="!Integer.IsGreater(Container(5113).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5112:5112,5113:9706,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5112,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_sitcom_$INFO[Skin.String(ghost.g.sitcom)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO MOVIES ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5112).NumItems,0) + !Container(5112).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5113) | String.IsEqual(Window(home).Property(ghost.row),5112) | String.IsEqual(Window(home).Property(ghost.row),5114)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5112)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5113)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5114)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5113)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5213">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]08[/COLOR]  [COLOR ghost_accent]//[/COLOR]  THRILLER</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]08[/COLOR]  [COLOR ghost_accent]//[/COLOR]     THRILLER</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5113">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9706</onup><ondown condition="Integer.IsGreater(Container(5114).NumItems,0)">5114</ondown><ondown condition="!Integer.IsGreater(Container(5114).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5113:5113,5114:9708,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5113,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_thriller_$INFO[Skin.String(ghost.g.thriller)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5113).NumItems,0) + !Container(5113).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5114) | String.IsEqual(Window(home).Property(ghost.row),5113) | String.IsEqual(Window(home).Property(ghost.row),5115)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5113)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5114)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5115)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5114)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5214">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]09[/COLOR]  [COLOR ghost_accent]//[/COLOR]  SCI-FI</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]09[/COLOR]  [COLOR ghost_accent]//[/COLOR]     SCI-FI</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5114">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9708</onup><ondown condition="Integer.IsGreater(Container(5115).NumItems,0)">5115</ondown><ondown condition="!Integer.IsGreater(Container(5115).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5114:5114,5115:9710,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5114,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_scifi_$INFO[Skin.String(ghost.g.scifi)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5114).NumItems,0) + !Container(5114).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5115) | String.IsEqual(Window(home).Property(ghost.row),5114) | String.IsEqual(Window(home).Property(ghost.row),5116)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5114)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5115)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5116)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5115)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5215">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]10[/COLOR]  [COLOR ghost_accent]//[/COLOR]  ADVENTURE</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]10[/COLOR]  [COLOR ghost_accent]//[/COLOR]     ADVENTURE</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5115">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9710</onup><ondown condition="Integer.IsGreater(Container(5116).NumItems,0)">5116</ondown><ondown condition="!Integer.IsGreater(Container(5116).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5115:5115,5116:9712,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5115,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_adventure_$INFO[Skin.String(ghost.g.adventure)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5115).NumItems,0) + !Container(5115).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5116) | String.IsEqual(Window(home).Property(ghost.row),5115) | String.IsEqual(Window(home).Property(ghost.row),5117)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5115)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5116)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="100" end="0" time="140" condition="String.IsEqual(Window(home).Property(ghost.row),5117)" reversible="false">Conditional</animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5116)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5216">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]11[/COLOR]  [COLOR ghost_accent]//[/COLOR]  DRAMA</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]11[/COLOR]  [COLOR ghost_accent]//[/COLOR]     DRAMA</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5116">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9712</onup><ondown condition="Integer.IsGreater(Container(5117).NumItems,0)">5117</ondown><ondown condition="!Integer.IsGreater(Container(5117).NumItems,0)">RunScript(special://skin/scripts/ghost_step.py,down,5116:5116,5117:9714)</ondown>
+          <onfocus>SetProperty(ghost.row,5116,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_drama_$INFO[Skin.String(ghost.g.drama)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO MOVIES ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5116).NumItems,0) + !Container(5116).IsUpdating</visible>
+        </control>
+      </control>
+      <control type="group">
+        <left>0</left><top>0</top>
+        <visible>[true] + [String.IsEqual(Window(home).Property(ghost.row),5117) | String.IsEqual(Window(home).Property(ghost.row),5116)]</visible>
+        <animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5116)" reversible="false"><effect type="slide" start="0,0" end="0,414" time="0"/><effect type="fade" start="0" end="100" time="180" delay="260"/></animation><animation type="Conditional" condition="String.IsEqual(Window(home).Property(ghost.row),5117)" reversible="false"><effect type="fade" start="0" end="100" time="260"/><effect type="slide" start="0,40" end="0,0" time="300" tween="cubic" easing="out"/></animation><animation effect="fade" start="0" end="100" time="260" condition="String.IsEqual(Window(home).Property(ghost.row),5117)">Visible</animation><animation effect="fade" start="100" end="0" time="120">Hidden</animation>
+        <control type="label" id="5217">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]12[/COLOR]  [COLOR ghost_accent]//[/COLOR]  ANIMATED</label>
+          <visible>System.Platform.Android</visible>
+        </control>
+        <control type="label">
+          <left>0</left><top>0</top><width>1700</width><height>52</height><font>Mono26</font><textcolor>FFE6FBFF</textcolor>
+          <label>[COLOR ghost_hot]12[/COLOR]  [COLOR ghost_accent]//[/COLOR]     ANIMATED</label>
+          <visible>!System.Platform.Android</visible>
+        </control>
+        <control type="wraplist" id="5117">
+          <left>0</left><top>56</top><width>1810</width><height>350</height>
+          <orientation>horizontal</orientation>
+          <focusposition>0</focusposition>
+          <scrolltime tween="sine" easing="out">360</scrolltime>
+          <preloaditems>4</preloaditems>
+          <onup>9714</onup><ondown>noop</ondown>
+          <onfocus>SetProperty(ghost.row,5117,home)</onfocus>
+          <hitrect x="-4000" y="-4000" w="1" h="1" />
+          <visible>true</visible>
+          <onclick>Action(Info)</onclick>
+        <itemlayout width="240" height="336">
+          <control type="group">
+            <animation effect="fade" start="100" end="70" time="0" condition="true">Conditional</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            
+          </control>
+        </itemlayout>
+        <focusedlayout width="240" height="336">
+          <control type="group">
+            <animation effect="zoom" start="100" end="108" center="auto" time="240" tween="cubic" easing="out">Focus</animation>
+            <control type="image"><left>0</left><top>0</top><width>216</width><height>324</height><aspectratio scalediffuse="false">scale</aspectratio><fadetime>200</fadetime><texture background="true" fallback="DefaultVideo.png">$INFO[ListItem.Art(poster)]</texture></control>
+            <control type="image"><left>-5</left><top>-5</top><width>226</width><height>334</height><texture border="6" colordiffuse="ghost_accent">ghost/frame.png</texture></control>
+          </control>
+        </focusedlayout>
+        <content target="videos">special://skin/playlists/g_animated_$INFO[Skin.String(ghost.g.animated)].xsp</content>
+        </control>
+        <control type="label">
+          <left>0</left><top>198</top><width>1200</width><height>40</height><font>Mono26</font><textcolor>66E6FBFF</textcolor>
+          <label>[COLOR ghost_hot]//[/COLOR]  NOTHING IN THIS GENRE YET  ::  SWITCH TO TV ABOVE</label>
+          <visible>!Integer.IsGreater(Container(5117).NumItems,0) + !Container(5117).IsUpdating</visible>
+        </control>
+      </control>
+  </include>
+</includes>
