@@ -228,6 +228,37 @@ def walk(folder, depth=0):
                 yield item
 
 
+def inode(path):
+    lp = local(path)
+    if lp is None:
+        return None
+    try:
+        st = os.stat(lp)
+        return (st.st_dev, st.st_ino) if st.st_ino else None
+    except Exception:
+        return None
+
+
+def linked_inodes(*dirs):
+    """Identity of every file already in the sorted folders, so a library someone sorted by hand (with other
+    names) never gets a second copy of each title."""
+    seen = set()
+    for d in dirs:
+        lp = local(d)
+        if lp is None or not os.path.isdir(lp):
+            continue
+        for root, _, files in os.walk(lp):
+            for f in files:
+                if ext_of(f) in VIDEO:
+                    try:
+                        st = os.stat(os.path.join(root, f))
+                        if st.st_ino:
+                            seen.add((st.st_dev, st.st_ino))
+                    except Exception:
+                        pass
+    return seen
+
+
 def plan(folder, min_mb, linked=None):
     """Jobs {src, folder, name, subs, kind} and things left alone [(path, why)] for one library folder.
     Files that are already sorted are neither (they're simply done)."""
@@ -235,6 +266,7 @@ def plan(folder, min_mb, linked=None):
     movies, tv = sorted_dirs(folder)
     jobs, skipped = [], []
     now = time.time()
+    present = linked_inodes(movies, tv)   # files already in !Movies / !TV Shows under ANY name (e.g. sorted by hand)
     for where, name, siblings in walk(folder):
         ext = ext_of(name)
         if ext not in VIDEO:
@@ -263,6 +295,8 @@ def plan(folder, min_mb, linked=None):
             continue                              # same size: already sorted
         if linked and src in linked:
             continue                              # sorted before and the user deleted it from !Movies / !TV Shows
+        if present and inode(src) in present:
+            continue                              # this very file is already in the sorted library under another name
         if size and size < min_mb * 1024 * 1024:
             skipped.append((src, 'smaller than %d MB (sample?)' % min_mb)); continue
         if mtime and now - mtime < SETTLE_SECONDS:
