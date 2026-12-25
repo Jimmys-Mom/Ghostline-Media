@@ -20,7 +20,7 @@ It works with **Kodi 21 "Omega"** on Windows, Mac, Linux, Android and Android TV
 
 ## Install (about 2 minutes)
 
-1. Download **[repository.ghostline.zip](https://jimmys-mom.github.io/Ghostline-Media_/repository.ghostline.zip)** and save it somewhere easy to find. On a TV box with no browser, see *Installing on a TV box* below.
+1. Download **[repository.ghostline.zip](https://github.com/Jimmys-Mom/Ghostline-Media_/raw/main/repository.ghostline.zip)** and save it somewhere easy to find. On a TV box with no browser, see *Installing on a TV box* below.
 2. Open Kodi and go to **Settings (the gear) → System → Add-ons**. Switch on **Unknown sources** and say **Yes** to the warning. Kodi asks this for any add-on that doesn't come from its own store.
 3. Go back to **Settings → Add-ons → Install from zip file** and pick `repository.ghostline.zip`.
 4. Choose **Install from repository → GHOSTLINE Repository → Look and feel → Skin → GHOSTLINE//MEDIA → Install**.
